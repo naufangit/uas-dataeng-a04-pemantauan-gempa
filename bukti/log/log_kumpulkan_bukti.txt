@@ -1,0 +1,18 @@
+[10:57:00] 1. snapshot awal
+[10:57:00] 2. uji keamanan
+[10:57:00] keamanan: A1=LULUS, A2=LULUS, A3=LULUS, A4=LULUS, A5=LULUS, A6=LULUS, A7=LULUS
+[10:57:00] 3. uji negatif DQ
+[10:57:00] uji negatif DQ: [('N1', 'DQ03,DQ06', None), ('N2', 'DQ02', None), ('N3', 'DQ05', None), ('N4', None, 'DQ09')]
+[10:57:00] 4. kegagalan terkontrol: ingestion USGS ke URL yang salah
+[10:57:00] [4_gagal_terkontrol] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe ingestion/ingest.py run usgs --usgs-url https://earthquake.usgs.gov/fdsnws/event/1/query_SALAH
+[10:59:51] [4_gagal_terkontrol] kode keluar 1, 170.8 detik
+[10:59:51]    status run gagal: [{'run_id': '0cd851c817f5', 'source': 'usgs', 'status': 'failed', 'mulai_wib': datetime.datetime(2026, 12, 9, 10, 57, 1, 763703), 'rows_fetched': None, 'rows_inserted': None, 'error': 'JSONDecodeError: Expecting value: line 1 column 1 (char 0)'}]
+[10:59:51] 5. pemulihan: wf_ingestion run 1 (Hop)
+[10:59:51] [5_pemulihan_wf_run1] $ cmd /c C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+[11:06:04] [5_pemulihan_wf_run1] kode keluar 0, 373.4 detik
+[11:06:04] 6. idempoten: wf_ingestion run 2 (Hop)
+[11:06:04] [6_idempoten_wf_run2] $ cmd /c C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+[11:08:57] [6_idempoten_wf_run2] kode keluar 1, 172.7 detik
+[11:08:57] 7. kumpulkan KPI, DQ, operasi, metadata
+[11:08:58] SELESAI. Bukti tersimpan di C:\Users\ASUS\Desktop\gempa_uas\setup\bukti\bukti.json
+[11:08:58] ringkas: keamanan gagal=0, rekonsiliasi gagal=0, wf run1 kode=0, wf run2 kode=1

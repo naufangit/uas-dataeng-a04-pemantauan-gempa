@@ -1,0 +1,11 @@
+# kredensial dan data lokal (jangan diunggah)
+.env
+**/data_raw/
+**/__pycache__/
+*.bak*
+gempa_ingestion/jadwal/log_*.txt
+gempa_ingestion/jadwal/hop_dir.txt
+setup/logs/
+setup/bukti/
+PUSH_KE_GITHUB.bat
+push_log.txt

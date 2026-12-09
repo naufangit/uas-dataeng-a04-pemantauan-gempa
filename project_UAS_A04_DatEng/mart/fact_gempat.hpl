@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>-1</pipeline_status>
+    <parameters/>
+    <name>New pipeline</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/11/25 21:15:57.655</created_date>
+    <modified_date>2026/11/25 21:15:57.655</modified_date>
+  </info>
+  <transform>
+    <type>TableInput</type>
+    <name>Table input</name>
+    <sql>WITH cocok AS (
+    SELECT event_key_a AS event_key, sumber_b AS lembaga_lain FROM mart.fact_pasangan_kejadian
+    UNION
+    SELECT event_key_b, sumber_a FROM mart.fact_pasangan_kejadian
+),
+ringkas AS (
+    SELECT event_key,
+           count(DISTINCT lembaga_lain) AS n_lain,
+           string_agg(DISTINCT lembaga_lain, ',' ORDER BY lembaga_lain) AS lembaga_lain
+    FROM cocok
+    GROUP BY event_key
+)
+SELECT
+    c.event_key,
+    s.sumber_key,
+    CAST(to_char(c.event_time_utc AT TIME ZONE 'UTC', 'YYYYMMDD') AS integer) AS tanggal_key,
+    util.wilayah_key(c.latitude, c.longitude)                    AS wilayah_key,
+    c.source,
+    c.event_id,
+    c.event_time_utc,
+    c.latitude,
+    c.longitude,
+    c.depth_km,
+    c.magnitude,
+    c.mag_type,
+    CASE WHEN c.magnitude &lt; 5.0 THEN '&lt; 5.0'
+         WHEN c.magnitude &lt; 6.0 THEN '5.0-5.9'
+         WHEN c.magnitude &lt; 7.0 THEN '6.0-6.9'
+         ELSE '>= 7.0' END                                       AS kelas_magnitudo,
+    CASE WHEN c.magnitude >= 5.0 THEN 1 ELSE 0 END               AS is_m5_plus,
+    CAST(1 + COALESCE(r.n_lain, 0) AS integer)                   AS n_lembaga_mencatat,
+    r.lembaga_lain,
+    c.region_text,
+    c.n_versi,
+    c.dq_warn_codes
+FROM dq.event_clean c
+JOIN dim.dim_sumber s ON s.kode_sumber = c.source
+LEFT JOIN ringkas r ON r.event_key = c.event_key</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <connection>gempa_db</connection>
+    <lookup/>
+    <sql_from_file/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>256</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Table output</name>
+    <connection>gempa_db</connection>
+    <schema>mart</schema>
+    <table>fact_gempa</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <specify_fields>N</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>496</xloc>
+      <yloc>320</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <order>
+    <hop>
+      <from>Table input</from>
+      <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads/>
+  <attributes/>
+  <transform_error_handling/>
+</pipeline>

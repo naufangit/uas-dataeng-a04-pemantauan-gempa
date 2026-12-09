@@ -1,0 +1,389 @@
+=== SETUP mulai Wed 12/09/2026  9:55:53.38
+
+================= LANGKAH db =================
+[09:55:56] database lama disimpan sebagai gempa_projek_uas_lama_20261209 (tidak dihapus)
+[09:55:59] database gempa_projek_uas dibuat
+[09:55:59] OK 01_init.sql
+[09:56:00] OK 05_skema_hop.sql
+[09:56:03] OK 20_postgis_referensi.sql
+[09:56:03] OK 10_kpi_views.sql
+[09:56:03] OK 30_ops_sli.sql
+[09:56:03] POSTGIS="3.6.2 3.6.2" [EXTENSION] PGSQL="180" GEOS="3.14.1de
+[09:56:03] objek per skema: [('dim', 4), ('dq', 6), ('mart', 13), ('ops', 6), ('raw', 7), ('stg', 8)]
+
+================= LANGKAH ingest =================
+[09:56:05] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe scripts/poll_bmkg.py --once
+[INFO] Mulai. Folder: C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion\data_raw\bmkg
+[2026-12-09 02:56:07 UTC] run 508ac4bb6423: autogempa=saved, gempaterkini=saved, gempadirasakan=saved
+[INFO] Selesai.
+
+[09:56:09] kode keluar 0
+[09:56:09] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe ingestion/ingest.py init
+[02:56:10] skema raw + ops siap.
+[02:56:10] PostGIS tersedia.
+
+[09:56:10] kode keluar 0
+[09:56:10] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe ingestion/ingest.py run --start 2026-11-01
+[02:56:12] run 8d1746e50940 -> bmkg, usgs, emsc, gfz
+[02:56:12] bmkg  : 6 file baru, 62 record, 58 masuk, 4 duplikat, rekonsiliasi=OK
+[02:56:16] usgs  : 93 record (API melaporkan 93), 93 masuk, 0 duplikat, rekonsiliasi=OK
+[02:56:20] emsc  : 94 record (API melaporkan 94), 94 masuk, 0 duplikat, rekonsiliasi=OK
+[02:56:22] gfz   : 91 record (API melaporkan 91), 91 masuk, 0 duplikat, rekonsiliasi=OK
+[02:56:22] Selesai.
+
+[09:56:23] kode keluar 0
+[09:56:23] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe scripts/load_referensi.py
+[02:56:24] run referensi 41a5a4f0dfdf -> wilayah, sesar, penduduk
+[02:56:38] ref_wilayah_adm1 : 34 record, 34 masuk, 0 duplikat, rekonsiliasi=OK
+[02:56:52] ref_wilayah_adm2 : 519 record, 519 masuk, 0 duplikat, rekonsiliasi=OK
+[02:56:59] ref_sesar        : 265 record, 265 masuk, 0 duplikat, rekonsiliasi=OK  (265 dari 13696 sesar global menyentuh kotak studi)
+[02:56:59] ref_penduduk     : 0 record, 0 masuk, 0 duplikat, rekonsiliasi=OK  (PERINGATAN: 38 provinsi belum diisi di CSV)
+[02:56:59] Selesai.
+
+[09:56:59] kode keluar 0
+[09:56:59] $ C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe ingestion/ingest.py report
+
+Run terakhir (UTC):
+run_id       sumber status    fetch  masuk  dup cocok waktu                error
+41a5a4f0dfdf ref_penduduksuccess       0      0    0 True  2026-12-09 02:56:59  PERINGATAN: 38 provinsi belum diisi di CSV
+41a5a4f0dfdf ref_sesarsuccess     265    265    0 True  2026-12-09 02:56:52  265 dari 13696 sesar global menyentuh kotak studi
+41a5a4f0dfdf ref_wilayah_adm2success     519    519    0 True  2026-12-09 02:56:38  
+41a5a4f0dfdf ref_wilayah_adm1success      34     34    0 True  2026-12-09 02:56:24  
+8d1746e50940 gfz    success      91     91    0 True  2026-12-09 02:56:20  
+8d1746e50940 emsc   success      94     94    0 True  2026-12-09 02:56:16  
+8d1746e50940 usgs   success      93     93    0 True  2026-12-09 02:56:12  
+8d1746e50940 bmkg   success      62     58    4 True  2026-12-09 02:56:12  
+
+Jumlah baris raw:
+  raw.bmkg_event   58
+  raw.usgs_event   93
+  raw.emsc_event   94
+  raw.gfz_event    91
+
+Watermark:
+  emsc   2026-12-08 20:10:06 UTC
+  gfz    2026-12-08 05:55:59 UTC
+  usgs   2026-12-08 20:10:09 UTC
+
+[09:57:01] kode keluar 0
+[09:57:01] kode: [0, 0, 0, 0, 0]
+
+================= LANGKAH hop =================
+[09:57:02] project Hop 'project_UAS_A04_DatEng' didaftarkan -> C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng
+[09:57:02] $ cmd /c C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_referensi.hwf -l Basic
+===[Environment Settings - hop-run.bat]===================================
+
+Java identified as "C:\Program Files\Java\jdk-21.0.12\bin\java"
+
+HOP_OPTIONS="-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED
+
+
+Consolidated parameters to pass to HopRun are
+-j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_referensi.hwf -l Basic
+
+Command to start HopRun will be:
+"C:\Program Files\Java\jdk-21.0.12\bin\java" -classpath lib\core\*;lib\spark-client\*;lib\swt\win64\* -Djava.library.path=lib\core "-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.apache.hop.run.HopRun -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_referensi.hwf -l Basic
+
+===[Starting HopRun]=========================================================
+2026/12/09 09:57:19 - HopRun - Enabling project 'project_UAS_A04_DatEng'
+2026/12/09 09:57:19 - HopRun - Two-way password encoder initialized with plugin ID 'Hop' for project 'project_UAS_A04_DatEng'
+2026/12/09 09:57:19 - HopRun - Starting workflow: C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_referensi.hwf
+2026/12/09 09:57:19 - General - Using execution information location 'local-audit' (logChannelId=a13426d6-40cb-4cc0-ac6c-0932e6fed40d)
+2026/12/09 09:57:21 - wf_referensi - Start of workflow execution
+2026/12/09 09:57:21 - wf_referensi - Starting action [Start]
+2026/12/09 09:57:21 - wf_referensi - Finished action [Start] (result=[true])
+2026/12/09 09:57:21 - wf_referensi - Starting action [load_referensi]
+2026/12/09 09:57:21 - load_referensi - Running on platform : Windows 11
+2026/12/09 09:57:21 - load_referensi - Executing command : cmd.exe /C "C:\Users\ASUS\AppData\Local\Temp\hop_41afd7e3-c6ee-4bca-ab56-92bc787b15ceshell.bat"
+2026/12/09 09:57:21 - load_referensi - (stdout) 
+2026/12/09 09:57:21 - load_referensi - (stdout) C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop>cd /d "C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion" 
+2026/12/09 09:57:21 - load_referensi - (stdout) 
+2026/12/09 09:57:21 - load_referensi - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python scripts\load_referensi.py   || exit /b 1 
+2026/12/09 09:57:24 - load_referensi - (stdout) [02:57:24] run referensi f5f98c110bb5 -> wilayah, sesar, penduduk
+2026/12/09 09:57:29 - load_referensi - (stdout) [02:57:29] ref_wilayah_adm1 : 34 record, 0 masuk, 34 duplikat, rekonsiliasi=OK
+2026/12/09 09:57:39 - load_referensi - (stdout) [02:57:39] ref_wilayah_adm2 : 519 record, 0 masuk, 519 duplikat, rekonsiliasi=OK
+2026/12/09 09:57:47 - load_referensi - (stdout) [02:57:47] ref_sesar        : 265 record, 0 masuk, 265 duplikat, rekonsiliasi=OK  (265 dari 13696 sesar global menyentuh kotak studi)
+2026/12/09 09:57:47 - load_referensi - (stdout) [02:57:47] ref_penduduk     : 0 record, 0 masuk, 0 duplikat, rekonsiliasi=OK  (PERINGATAN: 38 provinsi belum diisi di CSV)
+2026/12/09 09:57:47 - load_referensi - (stdout) [02:57:47] Selesai.
+2026/12/09 09:57:47 - load_referensi - (stdout) 
+2026/12/09 09:57:47 - load_referensi - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>exit /b 0 
+2026/12/09 09:57:47 - wf_referensi - Finished action [load_referensi] (result=[true])
+2026/12/09 09:57:47 - wf_referensi - Starting action [stg_batas_wilayah.hpl]
+2026/12/09 09:57:47 - stg_batas_wilayah.hpl - Using run configuration [local]
+2026/12/09 09:57:47 - stg_batas_wilayah - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:57:47 - stg_batas_wilayah - Execution started for pipeline [stg_batas_wilayah]
+2026/12/09 09:57:48 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:57:55 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:57:55 - Table input.0 - Finished processing (I=553, O=0, R=0, W=553, U=0, E=0)
+2026/12/09 09:57:59 - Table output.0 - Finished processing (I=0, O=553, R=553, W=553, U=0, E=0)
+2026/12/09 09:57:59 - stg_batas_wilayah - Pipeline duration : 11.74 seconds [ 11.740" ]
+2026/12/09 09:58:03 - stg_batas_wilayah - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:03 - wf_referensi - Finished action [stg_batas_wilayah.hpl] (result=[true])
+2026/12/09 09:58:03 - wf_referensi - Starting action [stg_sesar.hpl]
+2026/12/09 09:58:03 - stg_sesar.hpl - Using run configuration [local]
+2026/12/09 09:58:03 - stg_sesar - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:03 - stg_sesar - Execution started for pipeline [stg_sesar]
+2026/12/09 09:58:03 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:03 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:03 - Table input.0 - Finished processing (I=265, O=0, R=0, W=265, U=0, E=0)
+2026/12/09 09:58:03 - Table output.0 - Finished processing (I=0, O=265, R=265, W=265, U=0, E=0)
+2026/12/09 09:58:03 - stg_sesar - Pipeline duration : 0.68 seconds [  0.680" ]
+2026/12/09 09:58:03 - stg_sesar - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:03 - wf_referensi - Finished action [stg_sesar.hpl] (result=[true])
+2026/12/09 09:58:03 - wf_referensi - Starting action [stg_penduduk_provinsi.hpl]
+2026/12/09 09:58:03 - stg_penduduk_provinsi.hpl - Using run configuration [local]
+2026/12/09 09:58:03 - stg_penduduk_provinsi - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:03 - stg_penduduk_provinsi - Execution started for pipeline [stg_penduduk_provinsi]
+2026/12/09 09:58:04 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:04 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:04 - stg_penduduk_provinsi - Pipeline duration : 0.619 seconds [  0.619" ]
+2026/12/09 09:58:04 - stg_penduduk_provinsi - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:04 - wf_referensi - Finished action [stg_penduduk_provinsi.hpl] (result=[true])
+2026/12/09 09:58:04 - wf_referensi - Starting action [dim_wilayah_admin.hpl]
+2026/12/09 09:58:04 - dim_wilayah_admin.hpl - Using run configuration [local]
+2026/12/09 09:58:04 - dim_wilayah_admin - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:04 - dim_wilayah_admin - Execution started for pipeline [dim_wilayah_admin]
+2026/12/09 09:58:04 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:07 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:07 - Table input.0 - Finished processing (I=519, O=0, R=0, W=519, U=0, E=0)
+2026/12/09 09:58:07 - Table output.0 - Finished processing (I=0, O=519, R=519, W=519, U=0, E=0)
+2026/12/09 09:58:07 - dim_wilayah_admin - Pipeline duration : 2.816 seconds [  2.816" ]
+2026/12/09 09:58:07 - dim_wilayah_admin - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:07 - wf_referensi - Finished action [dim_wilayah_admin.hpl] (result=[true])
+2026/12/09 09:58:07 - wf_referensi - Starting action [Success]
+2026/12/09 09:58:07 - wf_referensi - Finished action [Success] (result=[true])
+2026/12/09 09:58:07 - wf_referensi - Workflow execution finished
+2026/12/09 09:58:07 - wf_referensi - Workflow duration : 48.232 seconds [ 48.232" ]
+HopRun exit.
+
+[09:58:07] kode keluar 0
+[09:58:07] $ cmd /c C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+===[Environment Settings - hop-run.bat]===================================
+
+Java identified as "C:\Program Files\Java\jdk-21.0.12\bin\java"
+
+HOP_OPTIONS="-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED
+
+
+Consolidated parameters to pass to HopRun are
+-j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+
+Command to start HopRun will be:
+"C:\Program Files\Java\jdk-21.0.12\bin\java" -classpath lib\core\*;lib\spark-client\*;lib\swt\win64\* -Djava.library.path=lib\core "-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.apache.hop.run.HopRun -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+
+===[Starting HopRun]=========================================================
+2026/12/09 09:58:23 - HopRun - Enabling project 'project_UAS_A04_DatEng'
+2026/12/09 09:58:23 - HopRun - Two-way password encoder initialized with plugin ID 'Hop' for project 'project_UAS_A04_DatEng'
+2026/12/09 09:58:23 - HopRun - Starting workflow: C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf
+2026/12/09 09:58:23 - General - Using execution information location 'local-audit' (logChannelId=5577d951-b279-4004-aadd-264b4e8b2434)
+2026/12/09 09:58:25 - wf_ingestion - Start of workflow execution
+2026/12/09 09:58:25 - wf_ingestion - Starting action [Start]
+2026/12/09 09:58:25 - wf_ingestion - Finished action [Start] (result=[true])
+2026/12/09 09:58:25 - wf_ingestion - Starting action [Shell]
+2026/12/09 09:58:25 - Shell - Running on platform : Windows 11
+2026/12/09 09:58:25 - Shell - Executing command : cmd.exe /C "C:\Users\ASUS\AppData\Local\Temp\hop_d0a384e9-d91a-4da6-97b9-07aad219679cshell.bat"
+2026/12/09 09:58:26 - Shell - (stdout) 
+2026/12/09 09:58:26 - Shell - (stdout) C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop>cd /d "C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion" 
+2026/12/09 09:58:26 - Shell - (stdout) 
+2026/12/09 09:58:26 - Shell - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python scripts\poll_bmkg.py --once   || exit /b 1 
+2026/12/09 09:58:28 - Shell - (stdout) [INFO] Mulai. Folder: C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion\data_raw\bmkg
+2026/12/09 09:58:28 - Shell - (stdout) [2026-12-09 02:58:27 UTC] run 3b12e01baa50: autogempa=unchanged, gempaterkini=unchanged, gempadirasakan=unchanged
+2026/12/09 09:58:28 - Shell - (stdout) [INFO] Selesai.
+2026/12/09 09:58:28 - Shell - (stdout) 
+2026/12/09 09:58:28 - Shell - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python ingestion\ingest.py run   || exit /b 1 
+2026/12/09 09:58:30 - Shell - (stdout) [02:58:30] run b6eee738a1f9 -> bmkg, usgs, emsc, gfz
+2026/12/09 09:58:30 - Shell - (stdout) [02:58:30] bmkg  : 0 file baru, 0 record, 0 masuk, 0 duplikat, rekonsiliasi=OK
+2026/12/09 09:58:32 - Shell - (stdout) [02:58:32] usgs  : 8 record (API melaporkan 8), 0 masuk, 8 duplikat, rekonsiliasi=OK
+2026/12/09 09:58:33 - Shell - (stdout) [02:58:33] emsc  : 8 record (API melaporkan 8), 0 masuk, 8 duplikat, rekonsiliasi=OK
+2026/12/09 09:58:34 - Shell - (stdout) [02:58:34] gfz   : 8 record (API melaporkan 8), 0 masuk, 8 duplikat, rekonsiliasi=OK
+2026/12/09 09:58:34 - Shell - (stdout) [02:58:34] Selesai.
+2026/12/09 09:58:35 - Shell - (stdout) 
+2026/12/09 09:58:35 - Shell - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>exit /b 0 
+2026/12/09 09:58:35 - wf_ingestion - Finished action [Shell] (result=[true])
+2026/12/09 09:58:35 - wf_ingestion - Starting action [stg_bmkg_event.hpl]
+2026/12/09 09:58:35 - stg_bmkg_event.hpl - Using run configuration [local]
+2026/12/09 09:58:35 - stg_bmkg_event - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:35 - stg_bmkg_event - Execution started for pipeline [stg_bmkg_event]
+2026/12/09 09:58:36 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:36 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:36 - Table input.0 - Finished processing (I=58, O=0, R=0, W=58, U=0, E=0)
+2026/12/09 09:58:36 - Table output.0 - Finished processing (I=0, O=58, R=58, W=58, U=0, E=0)
+2026/12/09 09:58:36 - stg_bmkg_event - Pipeline duration : 1.566 seconds [  1.566" ]
+2026/12/09 09:58:37 - stg_bmkg_event - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:37 - wf_ingestion - Finished action [stg_bmkg_event.hpl] (result=[true])
+2026/12/09 09:58:37 - wf_ingestion - Starting action [stg_usgs_event.hpl]
+2026/12/09 09:58:37 - stg_usgs_event.hpl - Using run configuration [local]
+2026/12/09 09:58:37 - stg_usgs_event - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:37 - stg_usgs_event - Execution started for pipeline [stg_usgs_event]
+2026/12/09 09:58:37 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:38 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:38 - Table input.0 - Finished processing (I=93, O=0, R=0, W=93, U=0, E=0)
+2026/12/09 09:58:38 - Table output.0 - Finished processing (I=0, O=93, R=93, W=93, U=0, E=0)
+2026/12/09 09:58:38 - stg_usgs_event - Pipeline duration : 0.853 seconds [  0.853" ]
+2026/12/09 09:58:38 - stg_usgs_event - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:38 - wf_ingestion - Finished action [stg_usgs_event.hpl] (result=[true])
+2026/12/09 09:58:38 - wf_ingestion - Starting action [stg_emsc_evenet.hpl]
+2026/12/09 09:58:38 - stg_emsc_evenet.hpl - Using run configuration [local]
+2026/12/09 09:58:38 - stg_emsc_evenet - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:38 - stg_emsc_evenet - Execution started for pipeline [stg_emsc_evenet]
+2026/12/09 09:58:39 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:39 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:39 - Table input.0 - Finished processing (I=94, O=0, R=0, W=94, U=0, E=0)
+2026/12/09 09:58:39 - Table output.0 - Finished processing (I=0, O=94, R=94, W=94, U=0, E=0)
+2026/12/09 09:58:39 - stg_emsc_evenet - Pipeline duration : 1.239 seconds [  1.239" ]
+2026/12/09 09:58:40 - stg_emsc_evenet - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:40 - wf_ingestion - Finished action [stg_emsc_evenet.hpl] (result=[true])
+2026/12/09 09:58:40 - wf_ingestion - Starting action [stg_gfz_event.hpl]
+2026/12/09 09:58:40 - stg_gfz_event.hpl - Using run configuration [local]
+2026/12/09 09:58:40 - stg_gfz_event - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:40 - stg_gfz_event - Execution started for pipeline [stg_gfz_event]
+2026/12/09 09:58:40 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:40 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:40 - Table input.0 - Finished processing (I=91, O=0, R=0, W=91, U=0, E=0)
+2026/12/09 09:58:40 - Table output.0 - Finished processing (I=0, O=91, R=91, W=91, U=0, E=0)
+2026/12/09 09:58:40 - stg_gfz_event - Pipeline duration : 0.681 seconds [  0.681" ]
+2026/12/09 09:58:40 - stg_gfz_event - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:40 - wf_ingestion - Finished action [stg_gfz_event.hpl] (result=[true])
+2026/12/09 09:58:40 - wf_ingestion - Starting action [stg_event_all.hpl]
+2026/12/09 09:58:40 - stg_event_all.hpl - Using run configuration [local]
+2026/12/09 09:58:40 - stg_event_all - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:40 - stg_event_all - Execution started for pipeline [stg_event_all]
+2026/12/09 09:58:41 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:41 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:41 - Table input.0 - Finished processing (I=328, O=0, R=0, W=328, U=0, E=0)
+2026/12/09 09:58:41 - Table output.0 - Finished processing (I=0, O=328, R=328, W=328, U=0, E=0)
+2026/12/09 09:58:41 - stg_event_all - Pipeline duration : 0.598 seconds [  0.598" ]
+2026/12/09 09:58:41 - stg_event_all - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:41 - wf_ingestion - Finished action [stg_event_all.hpl] (result=[true])
+2026/12/09 09:58:41 - wf_ingestion - Starting action [dq_pisah_lolos_karantina.hpl]
+2026/12/09 09:58:41 - dq_pisah_lolos_karantina.hpl - Using run configuration [local]
+2026/12/09 09:58:41 - dq_pisah_lolos_karantina - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:41 - dq_pisah_lolos_karantina - Execution started for pipeline [dq_pisah_lolos_karantina]
+2026/12/09 09:58:42 - Output CLEAN.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:42 - Output Quarantine.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:43 - Table input 2.0 - Finished reading query, closing connection.
+2026/12/09 09:58:43 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:43 - Table input.0 - Finished processing (I=328, O=0, R=0, W=328, U=0, E=0)
+2026/12/09 09:58:44 - Output CLEAN.0 - Finished processing (I=0, O=328, R=328, W=328, U=0, E=0)
+2026/12/09 09:58:44 - dq_pisah_lolos_karantina - Pipeline duration : 2.208 seconds [  2.208" ]
+2026/12/09 09:58:44 - dq_pisah_lolos_karantina - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:44 - wf_ingestion - Finished action [dq_pisah_lolos_karantina.hpl] (result=[true])
+2026/12/09 09:58:44 - wf_ingestion - Starting action [dq_scorecard.hpl]
+2026/12/09 09:58:44 - dq_scorecard.hpl - Using run configuration [local]
+2026/12/09 09:58:44 - dq_scorecard - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:44 - dq_scorecard - Execution started for pipeline [dq_scorecard]
+2026/12/09 09:58:44 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:45 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:45 - Table input.0 - Finished processing (I=40, O=0, R=0, W=40, U=0, E=0)
+2026/12/09 09:58:45 - Table output.0 - Finished processing (I=0, O=40, R=40, W=40, U=0, E=0)
+2026/12/09 09:58:45 - dq_scorecard - Pipeline duration : 1.019 seconds [  1.019" ]
+2026/12/09 09:58:45 - dq_scorecard - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:45 - wf_ingestion - Finished action [dq_scorecard.hpl] (result=[true])
+2026/12/09 09:58:45 - wf_ingestion - Starting action [dim_sumber.hpl]
+2026/12/09 09:58:45 - dim_sumber.hpl - Using run configuration [local]
+2026/12/09 09:58:45 - dim_sumber - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:45 - dim_sumber - Execution started for pipeline [dim_sumber]
+2026/12/09 09:58:45 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:46 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:46 - Table input.0 - Finished processing (I=4, O=0, R=0, W=4, U=0, E=0)
+2026/12/09 09:58:46 - Table output.0 - Finished processing (I=0, O=4, R=4, W=4, U=0, E=0)
+2026/12/09 09:58:46 - dim_sumber - Pipeline duration : 1.096 seconds [  1.096" ]
+2026/12/09 09:58:46 - dim_sumber - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:46 - wf_ingestion - Finished action [dim_sumber.hpl] (result=[true])
+2026/12/09 09:58:46 - wf_ingestion - Starting action [dim_waktu.hpl]
+2026/12/09 09:58:46 - dim_waktu.hpl - Using run configuration [local]
+2026/12/09 09:58:46 - dim_waktu - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:46 - dim_waktu - Execution started for pipeline [dim_waktu]
+2026/12/09 09:58:47 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:47 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:47 - Table input.0 - Finished processing (I=4018, O=0, R=0, W=4018, U=0, E=0)
+2026/12/09 09:58:48 - Table output.0 - Finished processing (I=0, O=4018, R=4018, W=4018, U=0, E=0)
+2026/12/09 09:58:48 - dim_waktu - Pipeline duration : 1.196 seconds [  1.196" ]
+2026/12/09 09:58:48 - dim_waktu - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:48 - wf_ingestion - Finished action [dim_waktu.hpl] (result=[true])
+2026/12/09 09:58:48 - wf_ingestion - Starting action [dim_wilayah.hpl]
+2026/12/09 09:58:48 - dim_wilayah.hpl - Using run configuration [local]
+2026/12/09 09:58:48 - dim_wilayah - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:48 - dim_wilayah - Execution started for pipeline [dim_wilayah]
+2026/12/09 09:58:48 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:49 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:49 - Table input.0 - Finished processing (I=817, O=0, R=0, W=817, U=0, E=0)
+2026/12/09 09:58:50 - Table output.0 - Finished processing (I=0, O=817, R=817, W=817, U=0, E=0)
+2026/12/09 09:58:50 - dim_wilayah - Pipeline duration : 1.614 seconds [  1.614" ]
+2026/12/09 09:58:50 - dim_wilayah - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:50 - wf_ingestion - Finished action [dim_wilayah.hpl] (result=[true])
+2026/12/09 09:58:50 - wf_ingestion - Starting action [fact_pasangan_kejadian.hpl]
+2026/12/09 09:58:50 - fact_pasangan_kejadian.hpl - Using run configuration [local]
+2026/12/09 09:58:50 - fact_pasangan_kejadian - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:50 - fact_pasangan_kejadian - Execution started for pipeline [fact_pasangan_kejadian]
+2026/12/09 09:58:51 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:53 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:53 - Table input.0 - Finished processing (I=331, O=0, R=0, W=331, U=0, E=0)
+2026/12/09 09:58:53 - Table output.0 - Finished processing (I=0, O=331, R=331, W=331, U=0, E=0)
+2026/12/09 09:58:53 - fact_pasangan_kejadian - Pipeline duration : 3.038 seconds [  3.038" ]
+2026/12/09 09:58:53 - fact_pasangan_kejadian - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:53 - wf_ingestion - Finished action [fact_pasangan_kejadian.hpl] (result=[true])
+2026/12/09 09:58:53 - wf_ingestion - Starting action [fact_gempat.hpl]
+2026/12/09 09:58:54 - fact_gempat.hpl - Using run configuration [local]
+2026/12/09 09:58:54 - fact_gempat - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:54 - fact_gempat - Execution started for pipeline [fact_gempat]
+2026/12/09 09:58:55 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:58:56 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:58:56 - Table input.0 - Finished processing (I=328, O=0, R=0, W=328, U=0, E=0)
+2026/12/09 09:58:56 - Table output.0 - Finished processing (I=0, O=328, R=328, W=328, U=0, E=0)
+2026/12/09 09:58:56 - fact_gempat - Pipeline duration : 2.44 seconds [  2.440" ]
+2026/12/09 09:58:56 - fact_gempat - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:58:57 - wf_ingestion - Finished action [fact_gempat.hpl] (result=[true])
+2026/12/09 09:58:57 - wf_ingestion - Starting action [fact_gempa_lokasi.hpl]
+2026/12/09 09:58:57 - fact_gempa_lokasi.hpl - Using run configuration [local]
+2026/12/09 09:58:57 - fact_gempa_lokasi - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/09 09:58:57 - fact_gempa_lokasi - Execution started for pipeline [fact_gempa_lokasi]
+2026/12/09 09:58:57 - Table output.0 - Connected to database [gempa_db] (commit=1000)
+2026/12/09 09:59:02 - Table input.0 - Finished reading query, closing connection.
+2026/12/09 09:59:02 - Table input.0 - Finished processing (I=328, O=0, R=0, W=328, U=0, E=0)
+2026/12/09 09:59:02 - Table output.0 - Finished processing (I=0, O=328, R=328, W=328, U=0, E=0)
+2026/12/09 09:59:02 - fact_gempa_lokasi - Pipeline duration : 5.628 seconds [  5.628" ]
+2026/12/09 09:59:02 - fact_gempa_lokasi - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/09 09:59:02 - wf_ingestion - Finished action [fact_gempa_lokasi.hpl] (result=[true])
+2026/12/09 09:59:02 - wf_ingestion - Starting action [buat_peta]
+2026/12/09 09:59:03 - buat_peta - Running on platform : Windows 11
+2026/12/09 09:59:03 - buat_peta - Executing command : cmd.exe /C "C:\Users\ASUS\AppData\Local\Temp\hop_954d69b4-b672-4ddd-a1ef-44975f71bae5shell.bat"
+2026/12/09 09:59:03 - buat_peta - (stdout) 
+2026/12/09 09:59:03 - buat_peta - (stdout) C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop>cd /d "C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion" 
+2026/12/09 09:59:03 - buat_peta - (stdout) 
+2026/12/09 09:59:03 - buat_peta - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python dashboard\buat_peta.py   || exit /b 1 
+2026/12/09 09:59:24 - buat_peta - (stdout) [02:59:24] peta: 328 titik, batas provinsi=ada, sesar=ada
+2026/12/09 09:59:24 - buat_peta - (stdout) [02:59:24] buka: C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion\dashboard\output\dashboard_gempa.html
+2026/12/09 09:59:24 - buat_peta - (stdout) 
+2026/12/09 09:59:24 - buat_peta - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>exit /b 0 
+2026/12/09 09:59:24 - wf_ingestion - Finished action [buat_peta] (result=[true])
+2026/12/09 09:59:24 - wf_ingestion - Starting action [Success]
+2026/12/09 09:59:24 - wf_ingestion - Finished action [Success] (result=[true])
+2026/12/09 09:59:24 - wf_ingestion - Workflow execution finished
+2026/12/09 09:59:24 - wf_ingestion - Workflow duration : 61.107 seconds [  1'  1.107" ]
+HopRun exit.
+
+[09:59:24] kode keluar 0
+[09:59:24] hasil hop: {'wf_referensi.hwf': (0, 0), 'wf_ingestion.hwf': (0, 0)}
+
+================= LANGKAH verify =================
+  LULUS  R1 raw.bmkg_event = stg.bmkg_event                          58     58
+  LULUS  R2 raw.usgs_event = stg.usgs_event                          93     93
+  LULUS  R3 raw.emsc_event = stg.emsc_event                          94     94
+  LULUS  R4 raw.gfz_event = stg.gfz_event                            91     91
+  LULUS  R5 stg.event_all = dq.event_clean + dq.quarantine          328    328
+  LULUS  R6 dq.event_clean = mart.fact_gempa                        328    328
+  LULUS  R7 mart.fact_gempa = mart.fact_gempa_lokasi                328    328
+  LULUS  R8 mart.fact_gempa = mart.v_peta_gempa                     328    328
+  LULUS  R9 fact_gempa tanpa pasangan dimensi (harus 0)               0      0
+  LULUS  R10 run ingestion tidak cocok rekonsiliasi (harus 0)         0      0
+ringkasan: (328, Decimal('132'), 331, Decimal('7.20'), datetime.datetime(2026, 11, 2, 7, 53, 9, 678000, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), datetime.datetime(2026, 12, 9, 3, 10, 9, 559000, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))))
+manifest: [('bmkg', 'success', 2), ('emsc', 'success', 2), ('gfz', 'success', 2), ('ref_penduduk', 'success', 2), ('ref_sesar', 'success', 2), ('ref_wilayah_adm1', 'success', 2), ('ref_wilayah_adm2', 'success', 2), ('usgs', 'success', 2)]
+  stg.batas_wilayah: 553
+  stg.sesar: 265
+  dim.dim_wilayah_admin: 519
+  mart.fact_gempa_lokasi: 328
+  dq.quarantine: 0
+  dq.scorecard: 40
+dashboard: True
+=== SEMUA LANGKAH SUKSES Wed 12/09/2026  9:59:26.90

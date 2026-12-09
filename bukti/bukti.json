@@ -1,0 +1,5883 @@
+{
+ "dibuat_wib": "2026-12-09 10:57:00",
+ "langkah": {
+  "4_gagal_terkontrol": {
+   "perintah": "C:\\Users\\ASUS\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe ingestion/ingest.py run usgs --usgs-url https://earthquake.usgs.gov/fdsnws/event/1/query_SALAH",
+   "kode_keluar": 1,
+   "durasi_detik": 170.8,
+   "mulai_wib": "2026-12-09 10:57:00",
+   "jumlah_baris_error_log": 0
+  },
+  "5_pemulihan_wf_run1": {
+   "perintah": "cmd /c C:\\Users\\ASUS\\Desktop\\apache-hop-client-2.19.0\\hop\\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\\Users\\ASUS\\Desktop\\gempa_uas\\project_UAS_A04_DatEng\\workflow\\wf_ingestion.hwf -l Basic",
+   "kode_keluar": 0,
+   "durasi_detik": 373.4,
+   "mulai_wib": "2026-12-09 10:59:51",
+   "jumlah_baris_error_log": 0
+  },
+  "6_idempoten_wf_run2": {
+   "perintah": "cmd /c C:\\Users\\ASUS\\Desktop\\apache-hop-client-2.19.0\\hop\\hop-run.bat -j project_UAS_A04_DatEng -r local -f C:\\Users\\ASUS\\Desktop\\gempa_uas\\project_UAS_A04_DatEng\\workflow\\wf_ingestion.hwf -l Basic",
+   "kode_keluar": 1,
+   "durasi_detik": 172.7,
+   "mulai_wib": "2026-12-09 11:06:04",
+   "jumlah_baris_error_log": 1
+  }
+ },
+ "snapshot_awal": [
+  {
+   "lapisan": "raw.bmkg_event",
+   "n": 58
+  },
+  {
+   "lapisan": "raw.usgs_event",
+   "n": 93
+  },
+  {
+   "lapisan": "raw.emsc_event",
+   "n": 94
+  },
+  {
+   "lapisan": "raw.gfz_event",
+   "n": 91
+  },
+  {
+   "lapisan": "stg.event_all",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.event_clean",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.quarantine",
+   "n": 0
+  },
+  {
+   "lapisan": "dim.dim_sumber",
+   "n": 4
+  },
+  {
+   "lapisan": "dim.dim_waktu",
+   "n": 4018
+  },
+  {
+   "lapisan": "dim.dim_wilayah",
+   "n": 817
+  },
+  {
+   "lapisan": "dim.dim_wilayah_admin",
+   "n": 519
+  },
+  {
+   "lapisan": "mart.fact_gempa",
+   "n": 328
+  },
+  {
+   "lapisan": "mart.fact_pasangan_kejadian",
+   "n": 331
+  },
+  {
+   "lapisan": "mart.fact_gempa_lokasi",
+   "n": 328
+  },
+  {
+   "lapisan": "stg.batas_wilayah",
+   "n": 553
+  },
+  {
+   "lapisan": "stg.sesar",
+   "n": 265
+  }
+ ],
+ "uji_keamanan": [
+  {
+   "uji": "A1 baca view konsumen mart.v_kpi_ringkasan",
+   "sql": "SELECT count(*) FROM mart.v_kpi_ringkasan",
+   "harapan": "DIIZINKAN",
+   "observasi": "DIIZINKAN",
+   "status": "LULUS",
+   "pesan": ""
+  },
+  {
+   "uji": "A2 baca view peta mart.v_peta_gempa",
+   "sql": "SELECT count(*) FROM mart.v_peta_gempa",
+   "harapan": "DIIZINKAN",
+   "observasi": "DIIZINKAN",
+   "status": "LULUS",
+   "pesan": ""
+  },
+  {
+   "uji": "A3 baca tabel raw.usgs_event",
+   "sql": "SELECT count(*) FROM raw.usgs_event",
+   "harapan": "DITOLAK",
+   "observasi": "DITOLAK",
+   "status": "LULUS",
+   "pesan": "permission denied for schema raw"
+  },
+  {
+   "uji": "A4 baca tabel ops.run_manifest",
+   "sql": "SELECT count(*) FROM ops.run_manifest",
+   "harapan": "DITOLAK",
+   "observasi": "DITOLAK",
+   "status": "LULUS",
+   "pesan": "permission denied for schema ops"
+  },
+  {
+   "uji": "A5 baca tabel fakta langsung mart.fact_gempa",
+   "sql": "SELECT count(*) FROM mart.fact_gempa",
+   "harapan": "DITOLAK",
+   "observasi": "DITOLAK",
+   "status": "LULUS",
+   "pesan": "permission denied for table fact_gempa"
+  },
+  {
+   "uji": "A6 ubah data mart.fact_gempa",
+   "sql": "DELETE FROM mart.fact_gempa WHERE false",
+   "harapan": "DITOLAK",
+   "observasi": "DITOLAK",
+   "status": "LULUS",
+   "pesan": "permission denied for table fact_gempa"
+  },
+  {
+   "uji": "A7 tulis ke raw.bmkg_event",
+   "sql": "INSERT INTO raw.bmkg_event (run_id, endpoint, source_file, record_hash, payload) VALUES ('x','x','x','x','{}')",
+   "harapan": "DITOLAK",
+   "observasi": "DITOLAK",
+   "status": "LULUS",
+   "pesan": "permission denied for schema raw"
+  }
+ ],
+ "hak_akses_peran": [
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_bulanan",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_frekuensi_wilayah",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_inkonsistensi_wilayah",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_sesar",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "privilege_type": "SELECT"
+  }
+ ],
+ "uji_negatif_dq": [
+  {
+   "event_key": "UJI:NEGATIF-1",
+   "dq_error_codes": "DQ03,DQ06",
+   "dq_warn_codes": null,
+   "kasus": "N1 magnitudo 15 dan di luar kotak studi",
+   "harapan": "DQ03, DQ06"
+  },
+  {
+   "event_key": "UJI:NEGATIF-2",
+   "dq_error_codes": "DQ02",
+   "dq_warn_codes": null,
+   "kasus": "N2 waktu 2 hari di masa depan",
+   "harapan": "DQ02"
+  },
+  {
+   "event_key": "UJI:NEGATIF-3",
+   "dq_error_codes": "DQ05",
+   "dq_warn_codes": null,
+   "kasus": "N3 kedalaman 900 km",
+   "harapan": "DQ05"
+  },
+  {
+   "event_key": "UJI:NEGATIF-4",
+   "dq_error_codes": null,
+   "dq_warn_codes": "DQ09",
+   "kasus": "N4 jenis magnitudo kosong (peringatan saja)",
+   "harapan": "WARN DQ09"
+  }
+ ],
+ "uji_negatif_sisa_setelah_rollback": [
+  {
+   "n": 0
+  }
+ ],
+ "watermark_sebelum_gagal": [
+  {
+   "source": "usgs",
+   "last_event_time": "2026-12-09 03:10:09.559000+07:00"
+  }
+ ],
+ "run_gagal": [
+  {
+   "run_id": "0cd851c817f5",
+   "source": "usgs",
+   "status": "failed",
+   "mulai_wib": "2026-12-09 10:57:01.763703",
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "watermark_setelah_gagal": [
+  {
+   "source": "usgs",
+   "last_event_time": "2026-12-09 03:10:09.559000+07:00"
+  }
+ ],
+ "raw_usgs_setelah_gagal": [
+  {
+   "n": 93
+  }
+ ],
+ "run_pulih": [
+  {
+   "run_id": "2714abfafefe",
+   "source": "usgs",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:02:11.835899",
+   "window_start": "2026-12-06 03:10:09.559000+07:00",
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true
+  }
+ ],
+ "snapshot_setelah_run1": [
+  {
+   "lapisan": "raw.bmkg_event",
+   "n": 58
+  },
+  {
+   "lapisan": "raw.usgs_event",
+   "n": 93
+  },
+  {
+   "lapisan": "raw.emsc_event",
+   "n": 94
+  },
+  {
+   "lapisan": "raw.gfz_event",
+   "n": 91
+  },
+  {
+   "lapisan": "stg.event_all",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.event_clean",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.quarantine",
+   "n": 0
+  },
+  {
+   "lapisan": "dim.dim_sumber",
+   "n": 4
+  },
+  {
+   "lapisan": "dim.dim_waktu",
+   "n": 4018
+  },
+  {
+   "lapisan": "dim.dim_wilayah",
+   "n": 817
+  },
+  {
+   "lapisan": "dim.dim_wilayah_admin",
+   "n": 519
+  },
+  {
+   "lapisan": "mart.fact_gempa",
+   "n": 328
+  },
+  {
+   "lapisan": "mart.fact_pasangan_kejadian",
+   "n": 331
+  },
+  {
+   "lapisan": "mart.fact_gempa_lokasi",
+   "n": 328
+  },
+  {
+   "lapisan": "stg.batas_wilayah",
+   "n": 553
+  },
+  {
+   "lapisan": "stg.sesar",
+   "n": 265
+  }
+ ],
+ "snapshot_setelah_run2": [
+  {
+   "lapisan": "raw.bmkg_event",
+   "n": 58
+  },
+  {
+   "lapisan": "raw.usgs_event",
+   "n": 93
+  },
+  {
+   "lapisan": "raw.emsc_event",
+   "n": 94
+  },
+  {
+   "lapisan": "raw.gfz_event",
+   "n": 91
+  },
+  {
+   "lapisan": "stg.event_all",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.event_clean",
+   "n": 328
+  },
+  {
+   "lapisan": "dq.quarantine",
+   "n": 0
+  },
+  {
+   "lapisan": "dim.dim_sumber",
+   "n": 4
+  },
+  {
+   "lapisan": "dim.dim_waktu",
+   "n": 4018
+  },
+  {
+   "lapisan": "dim.dim_wilayah",
+   "n": 817
+  },
+  {
+   "lapisan": "dim.dim_wilayah_admin",
+   "n": 519
+  },
+  {
+   "lapisan": "mart.fact_gempa",
+   "n": 328
+  },
+  {
+   "lapisan": "mart.fact_pasangan_kejadian",
+   "n": 331
+  },
+  {
+   "lapisan": "mart.fact_gempa_lokasi",
+   "n": 328
+  },
+  {
+   "lapisan": "stg.batas_wilayah",
+   "n": 553
+  },
+  {
+   "lapisan": "stg.sesar",
+   "n": 265
+  }
+ ],
+ "run2_manifest": [
+  {
+   "source": "bmkg",
+   "status": "success",
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true
+  },
+  {
+   "source": "emsc",
+   "status": "failed",
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null
+  },
+  {
+   "source": "gfz",
+   "status": "failed",
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null
+  },
+  {
+   "source": "usgs",
+   "status": "failed",
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null
+  }
+ ],
+ "rekonsiliasi": [
+  {
+   "cek": "R1 raw.bmkg_event = stg.bmkg_event",
+   "kiri": 58,
+   "kanan": 58,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R2 raw.usgs_event = stg.usgs_event",
+   "kiri": 93,
+   "kanan": 93,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R3 raw.emsc_event = stg.emsc_event",
+   "kiri": 94,
+   "kanan": 94,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R4 raw.gfz_event = stg.gfz_event",
+   "kiri": 91,
+   "kanan": 91,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R5 stg.event_all = dq.event_clean + dq.quarantine",
+   "kiri": 328,
+   "kanan": 328,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R6 dq.event_clean = mart.fact_gempa",
+   "kiri": 328,
+   "kanan": 328,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R7 mart.fact_gempa = mart.fact_gempa_lokasi",
+   "kiri": 328,
+   "kanan": 328,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R8 mart.fact_gempa = mart.v_peta_gempa",
+   "kiri": 328,
+   "kanan": 328,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R9 fact_gempa tanpa pasangan dimensi (harus 0)",
+   "kiri": 0,
+   "kanan": 0,
+   "hasil": "LULUS"
+  },
+  {
+   "cek": "R10 run ingestion tidak cocok rekonsiliasi (harus 0)",
+   "kiri": 0,
+   "kanan": 0,
+   "hasil": "LULUS"
+  }
+ ],
+ "kpi_ringkasan": [
+  {
+   "jumlah_catatan": 328,
+   "perkiraan_gempa_unik": 132.0,
+   "jumlah_pasangan": 331,
+   "magnitudo_terbesar": 7.2,
+   "data_mulai": "2026-11-02 07:53:09.678000+07:00",
+   "data_sampai": "2026-12-09 03:10:09.559000+07:00"
+  }
+ ],
+ "kpi_selisih_pasangan": [
+  {
+   "pasangan_lembaga": "BMKG-EMSC",
+   "jumlah_pasangan": 28,
+   "rata_jarak_km": 15.33,
+   "rata_selisih_detik": 1.85,
+   "rata_selisih_magnitudo": 0.26,
+   "rata_selisih_kedalaman_km": 27.54
+  },
+  {
+   "pasangan_lembaga": "BMKG-GFZ",
+   "jumlah_pasangan": 28,
+   "rata_jarak_km": 16.2,
+   "rata_selisih_detik": 1.77,
+   "rata_selisih_magnitudo": 0.26,
+   "rata_selisih_kedalaman_km": 25.01
+  },
+  {
+   "pasangan_lembaga": "BMKG-USGS",
+   "jumlah_pasangan": 28,
+   "rata_jarak_km": 17.04,
+   "rata_selisih_detik": 2.03,
+   "rata_selisih_magnitudo": 0.26,
+   "rata_selisih_kedalaman_km": 29.05
+  },
+  {
+   "pasangan_lembaga": "EMSC-GFZ",
+   "jumlah_pasangan": 79,
+   "rata_jarak_km": 10.61,
+   "rata_selisih_detik": 1.79,
+   "rata_selisih_magnitudo": 0.11,
+   "rata_selisih_kedalaman_km": 12.84
+  },
+  {
+   "pasangan_lembaga": "USGS-EMSC",
+   "jumlah_pasangan": 89,
+   "rata_jarak_km": 9.99,
+   "rata_selisih_detik": 1.46,
+   "rata_selisih_magnitudo": 0.01,
+   "rata_selisih_kedalaman_km": 12.05
+  },
+  {
+   "pasangan_lembaga": "USGS-GFZ",
+   "jumlah_pasangan": 79,
+   "rata_jarak_km": 14.65,
+   "rata_selisih_detik": 1.73,
+   "rata_selisih_magnitudo": 0.11,
+   "rata_selisih_kedalaman_km": 11.43
+  }
+ ],
+ "kpi_cakupan": [
+  {
+   "lembaga": "BMKG",
+   "jumlah_gempa_m5": 25,
+   "dicatat_2_lembaga_atau_lebih": 25,
+   "dicatat_4_lembaga": 25,
+   "persen_2_atau_lebih": 100.0,
+   "persen_4_lembaga": 100.0,
+   "periode_mulai": "2026-11-10 08:53:28+07:00",
+   "periode_selesai": "2026-12-08 12:55:59.290000+07:00"
+  },
+  {
+   "lembaga": "EMSC",
+   "jumlah_gempa_m5": 27,
+   "dicatat_2_lembaga_atau_lebih": 27,
+   "dicatat_4_lembaga": 21,
+   "persen_2_atau_lebih": 100.0,
+   "persen_4_lembaga": 77.8,
+   "periode_mulai": "2026-11-10 08:53:28+07:00",
+   "periode_selesai": "2026-12-08 12:55:59.290000+07:00"
+  },
+  {
+   "lembaga": "GFZ",
+   "jumlah_gempa_m5": 28,
+   "dicatat_2_lembaga_atau_lebih": 28,
+   "dicatat_4_lembaga": 21,
+   "persen_2_atau_lebih": 100.0,
+   "persen_4_lembaga": 75.0,
+   "periode_mulai": "2026-11-10 08:53:28+07:00",
+   "periode_selesai": "2026-12-08 12:55:59.290000+07:00"
+  },
+  {
+   "lembaga": "USGS",
+   "jumlah_gempa_m5": 27,
+   "dicatat_2_lembaga_atau_lebih": 27,
+   "dicatat_4_lembaga": 21,
+   "persen_2_atau_lebih": 100.0,
+   "persen_4_lembaga": 77.8,
+   "periode_mulai": "2026-11-10 08:53:28+07:00",
+   "periode_selesai": "2026-12-08 12:55:59.290000+07:00"
+  }
+ ],
+ "kpi_m5_bulanan": [
+  {
+   "tahun_bulan": "2026-11",
+   "perkiraan_gempa_m5": 25.0,
+   "catatan_bmkg": 19,
+   "catatan_usgs": 24,
+   "catatan_emsc": 25,
+   "catatan_gfz": 25
+  },
+  {
+   "tahun_bulan": "2026-12",
+   "perkiraan_gempa_m5": 7.0,
+   "catatan_bmkg": 7,
+   "catatan_usgs": 7,
+   "catatan_emsc": 7,
+   "catatan_gfz": 7
+  }
+ ],
+ "kpi_bulanan": [
+  {
+   "tahun_bulan": "2026-11",
+   "lembaga": "BMKG",
+   "jumlah_gempa": 31,
+   "jumlah_m5_plus": 19
+  },
+  {
+   "tahun_bulan": "2026-11",
+   "lembaga": "EMSC",
+   "jumlah_gempa": 75,
+   "jumlah_m5_plus": 25
+  },
+  {
+   "tahun_bulan": "2026-11",
+   "lembaga": "GFZ",
+   "jumlah_gempa": 76,
+   "jumlah_m5_plus": 25
+  },
+  {
+   "tahun_bulan": "2026-11",
+   "lembaga": "USGS",
+   "jumlah_gempa": 74,
+   "jumlah_m5_plus": 24
+  },
+  {
+   "tahun_bulan": "2026-12",
+   "lembaga": "BMKG",
+   "jumlah_gempa": 19,
+   "jumlah_m5_plus": 7
+  },
+  {
+   "tahun_bulan": "2026-12",
+   "lembaga": "EMSC",
+   "jumlah_gempa": 19,
+   "jumlah_m5_plus": 7
+  },
+  {
+   "tahun_bulan": "2026-12",
+   "lembaga": "GFZ",
+   "jumlah_gempa": 15,
+   "jumlah_m5_plus": 7
+  },
+  {
+   "tahun_bulan": "2026-12",
+   "lembaga": "USGS",
+   "jumlah_gempa": 19,
+   "jumlah_m5_plus": 7
+  }
+ ],
+ "kpi_provinsi": [
+  {
+   "provinsi": "Maluku",
+   "perkiraan_jumlah_gempa": 31.7,
+   "perkiraan_gempa_m5_plus": 8.5,
+   "perkiraan_gempa_di_darat": 3.9,
+   "magnitudo_terbesar": 7.2,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Sulawesi Utara",
+   "perkiraan_jumlah_gempa": 28.0,
+   "perkiraan_gempa_m5_plus": 10.9,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 5.4,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Nusa Tenggara Timur",
+   "perkiraan_jumlah_gempa": 21.0,
+   "perkiraan_gempa_m5_plus": 4.0,
+   "perkiraan_gempa_di_darat": 2.0,
+   "magnitudo_terbesar": 5.8,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Maluku Utara",
+   "perkiraan_jumlah_gempa": 10.0,
+   "perkiraan_gempa_m5_plus": 1.0,
+   "perkiraan_gempa_di_darat": 0.7,
+   "magnitudo_terbesar": 5.2,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Nusa Tenggara Barat",
+   "perkiraan_jumlah_gempa": 10.0,
+   "perkiraan_gempa_m5_plus": 2.0,
+   "perkiraan_gempa_di_darat": 1.3,
+   "magnitudo_terbesar": 5.6,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Papua",
+   "perkiraan_jumlah_gempa": 6.0,
+   "perkiraan_gempa_m5_plus": 0.5,
+   "perkiraan_gempa_di_darat": 3.7,
+   "magnitudo_terbesar": 5.3,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Sulawesi Tenggara",
+   "perkiraan_jumlah_gempa": 4.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 4.53,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Sulawesi Tengah",
+   "perkiraan_jumlah_gempa": 3.9,
+   "perkiraan_gempa_m5_plus": 2.0,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 5.5,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Aceh",
+   "perkiraan_jumlah_gempa": 3.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 4.73,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Papua Barat",
+   "perkiraan_jumlah_gempa": 2.3,
+   "perkiraan_gempa_m5_plus": 1.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 5.3,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Gorontalo",
+   "perkiraan_jumlah_gempa": 2.1,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 4.8,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Bengkulu",
+   "perkiraan_jumlah_gempa": 2.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 4.5,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Sumatera Barat",
+   "perkiraan_jumlah_gempa": 2.0,
+   "perkiraan_gempa_m5_plus": 0.8,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 5.5,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Jawa Barat",
+   "perkiraan_jumlah_gempa": 2.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 4.6,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Bali",
+   "perkiraan_jumlah_gempa": 1.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 4.4,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Sumatera Utara",
+   "perkiraan_jumlah_gempa": 1.0,
+   "perkiraan_gempa_m5_plus": 1.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 5.4,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Banten",
+   "perkiraan_jumlah_gempa": 1.0,
+   "perkiraan_gempa_m5_plus": 0.0,
+   "perkiraan_gempa_di_darat": 1.0,
+   "magnitudo_terbesar": 4.5,
+   "penduduk_ribu": null
+  },
+  {
+   "provinsi": "Jawa Timur",
+   "perkiraan_jumlah_gempa": 1.0,
+   "perkiraan_gempa_m5_plus": 1.0,
+   "perkiraan_gempa_di_darat": 0.0,
+   "magnitudo_terbesar": 5.6,
+   "penduduk_ribu": null
+  }
+ ],
+ "kpi_sesar": [
+  {
+   "kelompok_jarak_sesar": "1. <= 25 km",
+   "perkiraan_jumlah_gempa": 25.3,
+   "rata_magnitudo": 4.69
+  },
+  {
+   "kelompok_jarak_sesar": "4. > 100 km",
+   "perkiraan_jumlah_gempa": 14.7,
+   "rata_magnitudo": 4.5
+  },
+  {
+   "kelompok_jarak_sesar": "3. 50-100 km",
+   "perkiraan_jumlah_gempa": 53.3,
+   "rata_magnitudo": 4.99
+  },
+  {
+   "kelompok_jarak_sesar": "2. 25-50 km",
+   "perkiraan_jumlah_gempa": 38.7,
+   "rata_magnitudo": 4.87
+  }
+ ],
+ "kpi_inkonsistensi_zona": [
+  {
+   "zona_perkiraan": "Papua",
+   "jumlah_pasangan": 24,
+   "rata_jarak_km": 16.79,
+   "rata_selisih_magnitudo": 0.17
+  },
+  {
+   "zona_perkiraan": "Maluku dan Laut Banda",
+   "jumlah_pasangan": 170,
+   "rata_jarak_km": 13.81,
+   "rata_selisih_magnitudo": 0.11
+  },
+  {
+   "zona_perkiraan": "Sulawesi dan sekitarnya",
+   "jumlah_pasangan": 62,
+   "rata_jarak_km": 12.16,
+   "rata_selisih_magnitudo": 0.13
+  },
+  {
+   "zona_perkiraan": "Sumatera dan sekitarnya",
+   "jumlah_pasangan": 16,
+   "rata_jarak_km": 11.97,
+   "rata_selisih_magnitudo": 0.17
+  },
+  {
+   "zona_perkiraan": "Nusa Tenggara",
+   "jumlah_pasangan": 51,
+   "rata_jarak_km": 9.6,
+   "rata_selisih_magnitudo": 0.1
+  },
+  {
+   "zona_perkiraan": "Jawa dan Bali",
+   "jumlah_pasangan": 8,
+   "rata_jarak_km": 7.35,
+   "rata_selisih_magnitudo": 0.19
+  }
+ ],
+ "sebaran_n_lembaga": [
+  {
+   "n_lembaga_mencatat": 1,
+   "catatan": 43,
+   "perkiraan_gempa": 43.0
+  },
+  {
+   "n_lembaga_mencatat": 2,
+   "catatan": 20,
+   "perkiraan_gempa": 10.0
+  },
+  {
+   "n_lembaga_mencatat": 3,
+   "catatan": 153,
+   "perkiraan_gempa": 51.0
+  },
+  {
+   "n_lembaga_mencatat": 4,
+   "catatan": 112,
+   "perkiraan_gempa": 28.0
+  }
+ ],
+ "sebaran_n_lembaga_m5": [
+  {
+   "n_lembaga_mencatat": 3,
+   "catatan": 29
+  },
+  {
+   "n_lembaga_mencatat": 4,
+   "catatan": 92
+  }
+ ],
+ "rekonsiliasi_kpi": [
+  {
+   "cek": "K1 jumlah pasangan di KPI selisih = fact_pasangan_kejadian",
+   "kiri": 331.0,
+   "kanan": 331
+  },
+  {
+   "cek": "K2 jumlah catatan di ringkasan = fact_gempa",
+   "kiri": 328.0,
+   "kanan": 328
+  },
+  {
+   "cek": "K3 total catatan bulanan = fact_gempa",
+   "kiri": 328.0,
+   "kanan": 328
+  },
+  {
+   "cek": "K4 catatan M>=5 bulanan (4 lembaga) = fact_gempa is_m5_plus",
+   "kiri": 121.0,
+   "kanan": 121
+  },
+  {
+   "cek": "K5 jumlah pasangan langsung = sum(n_lembaga_mencatat-1)/2",
+   "kiri": 331.0,
+   "kanan": 331
+  }
+ ],
+ "uji_peta": [
+  {
+   "jumlah_titik": 328,
+   "tanpa_popup": 0,
+   "tanpa_provinsi": 0,
+   "di_darat": 42,
+   "di_luar_daratan": 286
+  }
+ ],
+ "uji_pencocokan": [
+  {
+   "lewat_60_detik": 0,
+   "lewat_100_km": 0,
+   "dipasangkan_ganda": 0,
+   "maks_selisih_detik": 11.1,
+   "maks_jarak_km": 63.1,
+   "median_detik": 1.13,
+   "p95_detik": 4.89,
+   "median_km": 11.4,
+   "p95_km": 30.3
+  }
+ ],
+ "sensitivitas_ambang": [
+  {
+   "ambang_detik": 30,
+   "ambang_km": 50,
+   "jumlah_pasangan": 325
+  },
+  {
+   "ambang_detik": 30,
+   "ambang_km": 100,
+   "jumlah_pasangan": 331
+  },
+  {
+   "ambang_detik": 30,
+   "ambang_km": 150,
+   "jumlah_pasangan": 331
+  },
+  {
+   "ambang_detik": 60,
+   "ambang_km": 50,
+   "jumlah_pasangan": 325
+  },
+  {
+   "ambang_detik": 60,
+   "ambang_km": 100,
+   "jumlah_pasangan": 331
+  },
+  {
+   "ambang_detik": 60,
+   "ambang_km": 150,
+   "jumlah_pasangan": 331
+  },
+  {
+   "ambang_detik": 120,
+   "ambang_km": 50,
+   "jumlah_pasangan": 325
+  },
+  {
+   "ambang_detik": 120,
+   "ambang_km": 100,
+   "jumlah_pasangan": 331
+  },
+  {
+   "ambang_detik": 120,
+   "ambang_km": 150,
+   "jumlah_pasangan": 331
+  }
+ ],
+ "dq_rule": [
+  {
+   "rule_code": "DQ01",
+   "rule_name": "Waktu kejadian wajib ada",
+   "severity": "ERROR",
+   "deskripsi": "event_time_utc tidak boleh kosong"
+  },
+  {
+   "rule_code": "DQ02",
+   "rule_name": "Waktu tidak di masa depan",
+   "severity": "ERROR",
+   "deskripsi": "event_time_utc tidak boleh lebih dari 1 jam setelah waktu sekarang"
+  },
+  {
+   "rule_code": "DQ03",
+   "rule_name": "Magnitudo wajib ada dan 0 sampai 10",
+   "severity": "ERROR",
+   "deskripsi": "magnitude tidak kosong dan berada pada rentang 0 sampai 10"
+  },
+  {
+   "rule_code": "DQ04",
+   "rule_name": "Koordinat wajib ada dan valid",
+   "severity": "ERROR",
+   "deskripsi": "lintang -90 sampai 90 dan bujur -180 sampai 180"
+  },
+  {
+   "rule_code": "DQ05",
+   "rule_name": "Kedalaman pada rentang wajar",
+   "severity": "ERROR",
+   "deskripsi": "depth_km bila terisi harus -5 sampai 800 km"
+  },
+  {
+   "rule_code": "DQ06",
+   "rule_name": "Di dalam wilayah studi",
+   "severity": "ERROR",
+   "deskripsi": "lintang -11 sampai 6 dan bujur 94 sampai 142"
+  },
+  {
+   "rule_code": "DQ07",
+   "rule_name": "Kunci kejadian ada dan unik",
+   "severity": "ERROR",
+   "deskripsi": "event_id tidak kosong dan tidak ganda per lembaga"
+  },
+  {
+   "rule_code": "DQ08",
+   "rule_name": "Lokasi menyebut negara lain",
+   "severity": "WARN",
+   "deskripsi": "teks lokasi menyebut Filipina, Malaysia, Timor Leste, PNG, atau Australia"
+  },
+  {
+   "rule_code": "DQ09",
+   "rule_name": "Jenis magnitudo tidak tersedia",
+   "severity": "WARN",
+   "deskripsi": "mag_type kosong (BMKG memang tidak menyediakannya)"
+  },
+  {
+   "rule_code": "DQ10",
+   "rule_name": "Kedalaman tidak tersedia",
+   "severity": "WARN",
+   "deskripsi": "depth_km kosong"
+  }
+ ],
+ "dq_scorecard_terakhir": [
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ01",
+   "rule_name": "Waktu kejadian wajib ada",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ02",
+   "rule_name": "Waktu tidak di masa depan",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ03",
+   "rule_name": "Magnitudo wajib ada dan 0 sampai 10",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ04",
+   "rule_name": "Koordinat wajib ada dan valid",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ05",
+   "rule_name": "Kedalaman pada rentang wajar",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ06",
+   "rule_name": "Di dalam wilayah studi",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ07",
+   "rule_name": "Kunci kejadian ada dan unik",
+   "severity": "ERROR",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ08",
+   "rule_name": "Lokasi menyebut negara lain",
+   "severity": "WARN",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ09",
+   "rule_name": "Jenis magnitudo tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 50,
+   "n_gagal": 50,
+   "persen_lolos": 0.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "BMKG",
+   "rule_code": "DQ10",
+   "rule_name": "Kedalaman tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 50,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ01",
+   "rule_name": "Waktu kejadian wajib ada",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ02",
+   "rule_name": "Waktu tidak di masa depan",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ03",
+   "rule_name": "Magnitudo wajib ada dan 0 sampai 10",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ04",
+   "rule_name": "Koordinat wajib ada dan valid",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ05",
+   "rule_name": "Kedalaman pada rentang wajar",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ06",
+   "rule_name": "Di dalam wilayah studi",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ07",
+   "rule_name": "Kunci kejadian ada dan unik",
+   "severity": "ERROR",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ08",
+   "rule_name": "Lokasi menyebut negara lain",
+   "severity": "WARN",
+   "n_diperiksa": 94,
+   "n_gagal": 6,
+   "persen_lolos": 93.62
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ09",
+   "rule_name": "Jenis magnitudo tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "EMSC",
+   "rule_code": "DQ10",
+   "rule_name": "Kedalaman tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 94,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ01",
+   "rule_name": "Waktu kejadian wajib ada",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ02",
+   "rule_name": "Waktu tidak di masa depan",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ03",
+   "rule_name": "Magnitudo wajib ada dan 0 sampai 10",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ04",
+   "rule_name": "Koordinat wajib ada dan valid",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ05",
+   "rule_name": "Kedalaman pada rentang wajar",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ06",
+   "rule_name": "Di dalam wilayah studi",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ07",
+   "rule_name": "Kunci kejadian ada dan unik",
+   "severity": "ERROR",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ08",
+   "rule_name": "Lokasi menyebut negara lain",
+   "severity": "WARN",
+   "n_diperiksa": 91,
+   "n_gagal": 3,
+   "persen_lolos": 96.7
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ09",
+   "rule_name": "Jenis magnitudo tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "GFZ",
+   "rule_code": "DQ10",
+   "rule_name": "Kedalaman tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 91,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ01",
+   "rule_name": "Waktu kejadian wajib ada",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ02",
+   "rule_name": "Waktu tidak di masa depan",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ03",
+   "rule_name": "Magnitudo wajib ada dan 0 sampai 10",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ04",
+   "rule_name": "Koordinat wajib ada dan valid",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ05",
+   "rule_name": "Kedalaman pada rentang wajar",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ06",
+   "rule_name": "Di dalam wilayah studi",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ07",
+   "rule_name": "Kunci kejadian ada dan unik",
+   "severity": "ERROR",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ08",
+   "rule_name": "Lokasi menyebut negara lain",
+   "severity": "WARN",
+   "n_diperiksa": 93,
+   "n_gagal": 19,
+   "persen_lolos": 79.57
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ09",
+   "rule_name": "Jenis magnitudo tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  },
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "source": "USGS",
+   "rule_code": "DQ10",
+   "rule_name": "Kedalaman tidak tersedia",
+   "severity": "WARN",
+   "n_diperiksa": 93,
+   "n_gagal": 0,
+   "persen_lolos": 100.0
+  }
+ ],
+ "dq_scorecard_riwayat": [
+  {
+   "run_ts": "2026-12-09 11:05:50.378086+07:00",
+   "baris": 40,
+   "total_gagal": 78.0
+  },
+  {
+   "run_ts": "2026-12-09 09:58:45.246283+07:00",
+   "baris": 40,
+   "total_gagal": 78.0
+  }
+ ],
+ "dq_warn_sebaran": [
+  {
+   "source": "BMKG",
+   "dq_warn_codes": "DQ09",
+   "n": 50
+  },
+  {
+   "source": "EMSC",
+   "dq_warn_codes": "DQ08",
+   "n": 6
+  },
+  {
+   "source": "GFZ",
+   "dq_warn_codes": "DQ08",
+   "n": 3
+  },
+  {
+   "source": "USGS",
+   "dq_warn_codes": "DQ08",
+   "n": 19
+  }
+ ],
+ "karantina": [],
+ "run_manifest": [
+  {
+   "run_id": "f81458bfb34f",
+   "source": "gfz",
+   "status": "failed",
+   "mulai_wib": "2026-12-09 11:08:42.061161",
+   "durasi_detik": 15.0,
+   "window_start": "2026-12-05 12:55:59.290000+07:00",
+   "window_end": "2026-12-10 11:08:42.060515+07:00",
+   "api_count": null,
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null,
+   "error": "RuntimeError: gagal mengambil https://geofon.gfz.de/fdsnws/event/1/query?format=text&starttime=2026-12-05T12%3A55%3A59&endtime=2026-12-10T04%3A08%3A42&minmagnit"
+  },
+  {
+   "run_id": "f81458bfb34f",
+   "source": "emsc",
+   "status": "failed",
+   "mulai_wib": "2026-12-09 11:08:27.052497",
+   "durasi_detik": 15.0,
+   "window_start": "2026-12-06 03:10:06.910000+07:00",
+   "window_end": "2026-12-10 11:08:27.051752+07:00",
+   "api_count": null,
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null,
+   "error": "RuntimeError: gagal mengambil https://www.seismicportal.eu/fdsnws/event/1/query?format=json&starttime=2026-12-06T03%3A10%3A06&endtime=2026-12-10T04%3A08%3A27&mi"
+  },
+  {
+   "run_id": "f81458bfb34f",
+   "source": "usgs",
+   "status": "failed",
+   "mulai_wib": "2026-12-09 11:08:11.998450",
+   "durasi_detik": 15.0,
+   "window_start": "2026-12-06 03:10:09.559000+07:00",
+   "window_end": "2026-12-10 11:08:11.995649+07:00",
+   "api_count": null,
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null,
+   "error": "RuntimeError: gagal mengambil https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-06T03%3A10%3A09&endtime=2026-12-10T04%3A08%3A11&"
+  },
+  {
+   "run_id": "f81458bfb34f",
+   "source": "bmkg",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:08:11.985770",
+   "durasi_detik": 0.0,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "2714abfafefe",
+   "source": "gfz",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:05:23.712820",
+   "durasi_detik": 21.8,
+   "window_start": "2026-12-05 12:55:59.290000+07:00",
+   "window_end": "2026-12-10 11:05:23.712085+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "2714abfafefe",
+   "source": "emsc",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:05:01.264632",
+   "durasi_detik": 22.4,
+   "window_start": "2026-12-06 03:10:06.910000+07:00",
+   "window_end": "2026-12-10 11:05:01.264054+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "2714abfafefe",
+   "source": "usgs",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:02:11.835899",
+   "durasi_detik": 169.4,
+   "window_start": "2026-12-06 03:10:09.559000+07:00",
+   "window_end": "2026-12-10 11:02:11.832097+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "2714abfafefe",
+   "source": "bmkg",
+   "status": "success",
+   "mulai_wib": "2026-12-09 11:02:11.822569",
+   "durasi_detik": 0.0,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "0cd851c817f5",
+   "source": "usgs",
+   "status": "failed",
+   "mulai_wib": "2026-12-09 10:57:01.763703",
+   "durasi_detik": 169.4,
+   "window_start": "2026-12-06 03:10:09.559000+07:00",
+   "window_end": "2026-12-10 10:57:01.759351+07:00",
+   "api_count": null,
+   "rows_fetched": null,
+   "rows_inserted": null,
+   "rows_duplicate": null,
+   "reconciled": null,
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "run_id": "b6eee738a1f9",
+   "source": "gfz",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:58:33.933047",
+   "durasi_detik": 1.0,
+   "window_start": "2026-12-05 12:55:59.290000+07:00",
+   "window_end": "2026-12-10 09:58:33.931257+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "b6eee738a1f9",
+   "source": "emsc",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:58:32.347858",
+   "durasi_detik": 1.6,
+   "window_start": "2026-12-06 03:10:06.910000+07:00",
+   "window_end": "2026-12-10 09:58:32.346405+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "b6eee738a1f9",
+   "source": "usgs",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:58:30.847331",
+   "durasi_detik": 1.5,
+   "window_start": "2026-12-06 03:10:09.559000+07:00",
+   "window_end": "2026-12-10 09:58:30.842360+07:00",
+   "api_count": 8,
+   "rows_fetched": 8,
+   "rows_inserted": 0,
+   "rows_duplicate": 8,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "b6eee738a1f9",
+   "source": "bmkg",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:58:30.820116",
+   "durasi_detik": 0.0,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "f5f98c110bb5",
+   "source": "ref_penduduk",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:57:47.459201",
+   "durasi_detik": 0.0,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": "PERINGATAN: 38 provinsi belum diisi di CSV"
+  },
+  {
+   "run_id": "f5f98c110bb5",
+   "source": "ref_sesar",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:57:39.768729",
+   "durasi_detik": 7.6,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 265,
+   "rows_inserted": 0,
+   "rows_duplicate": 265,
+   "reconciled": true,
+   "error": "265 dari 13696 sesar global menyentuh kotak studi"
+  },
+  {
+   "run_id": "f5f98c110bb5",
+   "source": "ref_wilayah_adm2",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:57:29.528301",
+   "durasi_detik": 10.2,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 519,
+   "rows_inserted": 0,
+   "rows_duplicate": 519,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "f5f98c110bb5",
+   "source": "ref_wilayah_adm1",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:57:24.124226",
+   "durasi_detik": 5.4,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 34,
+   "rows_inserted": 0,
+   "rows_duplicate": 34,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "41a5a4f0dfdf",
+   "source": "ref_penduduk",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:59.260958",
+   "durasi_detik": 0.1,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 0,
+   "rows_inserted": 0,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": "PERINGATAN: 38 provinsi belum diisi di CSV"
+  },
+  {
+   "run_id": "41a5a4f0dfdf",
+   "source": "ref_sesar",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:52.252813",
+   "durasi_detik": 6.9,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 265,
+   "rows_inserted": 265,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": "265 dari 13696 sesar global menyentuh kotak studi"
+  },
+  {
+   "run_id": "41a5a4f0dfdf",
+   "source": "ref_wilayah_adm2",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:38.888596",
+   "durasi_detik": 13.3,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 519,
+   "rows_inserted": 519,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "41a5a4f0dfdf",
+   "source": "ref_wilayah_adm1",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:24.574482",
+   "durasi_detik": 14.3,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 34,
+   "rows_inserted": 34,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "8d1746e50940",
+   "source": "gfz",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:20.176010",
+   "durasi_detik": 2.8,
+   "window_start": "2026-11-01 07:00:00+07:00",
+   "window_end": "2026-12-10 09:56:20.174595+07:00",
+   "api_count": 91,
+   "rows_fetched": 91,
+   "rows_inserted": 91,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "8d1746e50940",
+   "source": "emsc",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:16.203648",
+   "durasi_detik": 4.0,
+   "window_start": "2026-11-01 07:00:00+07:00",
+   "window_end": "2026-12-10 09:56:16.202750+07:00",
+   "api_count": 94,
+   "rows_fetched": 94,
+   "rows_inserted": 94,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "8d1746e50940",
+   "source": "usgs",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:12.221675",
+   "durasi_detik": 4.0,
+   "window_start": "2026-11-01 07:00:00+07:00",
+   "window_end": "2026-12-10 09:56:12.219498+07:00",
+   "api_count": 93,
+   "rows_fetched": 93,
+   "rows_inserted": 93,
+   "rows_duplicate": 0,
+   "reconciled": true,
+   "error": null
+  },
+  {
+   "run_id": "8d1746e50940",
+   "source": "bmkg",
+   "status": "success",
+   "mulai_wib": "2026-12-09 09:56:12.093026",
+   "durasi_detik": 0.1,
+   "window_start": null,
+   "window_end": null,
+   "api_count": null,
+   "rows_fetched": 62,
+   "rows_inserted": 58,
+   "rows_duplicate": 4,
+   "reconciled": true,
+   "error": null
+  }
+ ],
+ "run_manifest_ringkas": [
+  {
+   "source": "bmkg",
+   "status": "success",
+   "jumlah_run": 4,
+   "fetched": 62,
+   "inserted": 58,
+   "duplicate": 4,
+   "rata_durasi_detik": 0.0,
+   "run_pertama": "2026-12-09 09:56:12.093026",
+   "run_terakhir": "2026-12-09 11:08:11.985770"
+  },
+  {
+   "source": "emsc",
+   "status": "failed",
+   "jumlah_run": 1,
+   "fetched": null,
+   "inserted": null,
+   "duplicate": null,
+   "rata_durasi_detik": 15.0,
+   "run_pertama": "2026-12-09 11:08:27.052497",
+   "run_terakhir": "2026-12-09 11:08:27.052497"
+  },
+  {
+   "source": "emsc",
+   "status": "success",
+   "jumlah_run": 3,
+   "fetched": 110,
+   "inserted": 94,
+   "duplicate": 16,
+   "rata_durasi_detik": 9.3,
+   "run_pertama": "2026-12-09 09:56:16.203648",
+   "run_terakhir": "2026-12-09 11:05:01.264632"
+  },
+  {
+   "source": "gfz",
+   "status": "failed",
+   "jumlah_run": 1,
+   "fetched": null,
+   "inserted": null,
+   "duplicate": null,
+   "rata_durasi_detik": 15.0,
+   "run_pertama": "2026-12-09 11:08:42.061161",
+   "run_terakhir": "2026-12-09 11:08:42.061161"
+  },
+  {
+   "source": "gfz",
+   "status": "success",
+   "jumlah_run": 3,
+   "fetched": 107,
+   "inserted": 91,
+   "duplicate": 16,
+   "rata_durasi_detik": 8.5,
+   "run_pertama": "2026-12-09 09:56:20.176010",
+   "run_terakhir": "2026-12-09 11:05:23.712820"
+  },
+  {
+   "source": "ref_penduduk",
+   "status": "success",
+   "jumlah_run": 2,
+   "fetched": 0,
+   "inserted": 0,
+   "duplicate": 0,
+   "rata_durasi_detik": 0.0,
+   "run_pertama": "2026-12-09 09:56:59.260958",
+   "run_terakhir": "2026-12-09 09:57:47.459201"
+  },
+  {
+   "source": "ref_sesar",
+   "status": "success",
+   "jumlah_run": 2,
+   "fetched": 530,
+   "inserted": 265,
+   "duplicate": 265,
+   "rata_durasi_detik": 7.3,
+   "run_pertama": "2026-12-09 09:56:52.252813",
+   "run_terakhir": "2026-12-09 09:57:39.768729"
+  },
+  {
+   "source": "ref_wilayah_adm1",
+   "status": "success",
+   "jumlah_run": 2,
+   "fetched": 68,
+   "inserted": 34,
+   "duplicate": 34,
+   "rata_durasi_detik": 9.8,
+   "run_pertama": "2026-12-09 09:56:24.574482",
+   "run_terakhir": "2026-12-09 09:57:24.124226"
+  },
+  {
+   "source": "ref_wilayah_adm2",
+   "status": "success",
+   "jumlah_run": 2,
+   "fetched": 1038,
+   "inserted": 519,
+   "duplicate": 519,
+   "rata_durasi_detik": 11.7,
+   "run_pertama": "2026-12-09 09:56:38.888596",
+   "run_terakhir": "2026-12-09 09:57:29.528301"
+  },
+  {
+   "source": "usgs",
+   "status": "failed",
+   "jumlah_run": 2,
+   "fetched": null,
+   "inserted": null,
+   "duplicate": null,
+   "rata_durasi_detik": 92.2,
+   "run_pertama": "2026-12-09 10:57:01.763703",
+   "run_terakhir": "2026-12-09 11:08:11.998450"
+  },
+  {
+   "source": "usgs",
+   "status": "success",
+   "jumlah_run": 3,
+   "fetched": 109,
+   "inserted": 93,
+   "duplicate": 16,
+   "rata_durasi_detik": 58.3,
+   "run_pertama": "2026-12-09 09:56:12.221675",
+   "run_terakhir": "2026-12-09 11:02:11.835899"
+  }
+ ],
+ "watermark": [
+  {
+   "source": "emsc",
+   "last_event_time": "2026-12-09 03:10:06.910000+07:00",
+   "updated_at": "2026-12-09 11:05:23.707487+07:00",
+   "run_id": "2714abfafefe"
+  },
+  {
+   "source": "gfz",
+   "last_event_time": "2026-12-08 12:55:59.290000+07:00",
+   "updated_at": "2026-12-09 11:05:45.469632+07:00",
+   "run_id": "2714abfafefe"
+  },
+  {
+   "source": "usgs",
+   "last_event_time": "2026-12-09 03:10:09.559000+07:00",
+   "updated_at": "2026-12-09 11:05:01.256837+07:00",
+   "run_id": "2714abfafefe"
+  }
+ ],
+ "sli_kesegaran": [
+  {
+   "source": "bmkg",
+   "sukses_terakhir": "2026-12-09 11:08:11.994686+07:00",
+   "jam_sejak_sukses": 0.0,
+   "slo_24_jam": "MEMENUHI"
+  },
+  {
+   "source": "emsc",
+   "sukses_terakhir": "2026-12-09 11:05:23.708627+07:00",
+   "jam_sejak_sukses": 0.1,
+   "slo_24_jam": "MEMENUHI"
+  },
+  {
+   "source": "gfz",
+   "sukses_terakhir": "2026-12-09 11:05:45.470700+07:00",
+   "jam_sejak_sukses": 0.1,
+   "slo_24_jam": "MEMENUHI"
+  },
+  {
+   "source": "usgs",
+   "sukses_terakhir": "2026-12-09 11:05:01.263093+07:00",
+   "jam_sejak_sukses": 0.1,
+   "slo_24_jam": "MEMENUHI"
+  }
+ ],
+ "sli_keberhasilan": [
+  {
+   "source": "bmkg",
+   "jumlah_run": 4,
+   "run_sukses": 4,
+   "run_gagal": 0,
+   "persen_sukses": 100.0,
+   "slo_95_persen": "MEMENUHI"
+  },
+  {
+   "source": "emsc",
+   "jumlah_run": 4,
+   "run_sukses": 3,
+   "run_gagal": 1,
+   "persen_sukses": 75.0,
+   "slo_95_persen": "TIDAK MEMENUHI"
+  },
+  {
+   "source": "gfz",
+   "jumlah_run": 4,
+   "run_sukses": 3,
+   "run_gagal": 1,
+   "persen_sukses": 75.0,
+   "slo_95_persen": "TIDAK MEMENUHI"
+  },
+  {
+   "source": "usgs",
+   "jumlah_run": 5,
+   "run_sukses": 3,
+   "run_gagal": 2,
+   "persen_sukses": 60.0,
+   "slo_95_persen": "TIDAK MEMENUHI"
+  }
+ ],
+ "bmkg_per_endpoint": [
+  {
+   "endpoint": "autogempa",
+   "n": 2
+  },
+  {
+   "endpoint": "gempadirasakan",
+   "n": 30
+  },
+  {
+   "endpoint": "gempaterkini",
+   "n": 26
+  }
+ ],
+ "file_bmkg": [
+  {
+   "endpoint": "autogempa",
+   "file": 2,
+   "record": 2
+  },
+  {
+   "endpoint": "gempadirasakan",
+   "file": 2,
+   "record": 30
+  },
+  {
+   "endpoint": "gempaterkini",
+   "file": 2,
+   "record": 30
+  }
+ ],
+ "referensi_raw": [
+  {
+   "t": "raw.ref_batas_wilayah",
+   "n": 553
+  },
+  {
+   "t": "raw.ref_sesar",
+   "n": 265
+  },
+  {
+   "t": "raw.ref_penduduk",
+   "n": 0
+  }
+ ],
+ "batas_per_level": [
+  {
+   "level": "ADM1",
+   "n": 34
+  },
+  {
+   "level": "ADM2",
+   "n": 519
+  }
+ ],
+ "profil_sumber": [
+  {
+   "source": "BMKG",
+   "n": 50,
+   "id_unik": 50,
+   "waktu_awal": "2026-11-10 08:53:28+07:00",
+   "waktu_akhir": "2026-12-08 23:27:39+07:00",
+   "mag_min": 2.6,
+   "mag_rata": 4.71,
+   "mag_maks": 7.2,
+   "mag_type_kosong": 50,
+   "kedalaman_kosong": 0,
+   "kedalaman_rata": 55.0,
+   "versi_maks": 2,
+   "kejadian_berrevisi": 8
+  },
+  {
+   "source": "EMSC",
+   "n": 94,
+   "id_unik": 94,
+   "waktu_awal": "2026-11-02 07:53:10.430000+07:00",
+   "waktu_akhir": "2026-12-09 03:10:06.910000+07:00",
+   "mag_min": 4.5,
+   "mag_rata": 4.87,
+   "mag_maks": 6.8,
+   "mag_type_kosong": 0,
+   "kedalaman_kosong": 0,
+   "kedalaman_rata": 72.6,
+   "versi_maks": 1,
+   "kejadian_berrevisi": 0
+  },
+  {
+   "source": "GFZ",
+   "n": 91,
+   "id_unik": 91,
+   "waktu_awal": "2026-11-02 07:53:10.450000+07:00",
+   "waktu_akhir": "2026-12-08 12:55:59.290000+07:00",
+   "mag_min": 4.5,
+   "mag_rata": 4.92,
+   "mag_maks": 6.79,
+   "mag_type_kosong": 0,
+   "kedalaman_kosong": 0,
+   "kedalaman_rata": 75.0,
+   "versi_maks": 1,
+   "kejadian_berrevisi": 0
+  },
+  {
+   "source": "USGS",
+   "n": 93,
+   "id_unik": 93,
+   "waktu_awal": "2026-11-02 07:53:09.678000+07:00",
+   "waktu_akhir": "2026-12-09 03:10:09.559000+07:00",
+   "mag_min": 4.5,
+   "mag_rata": 4.87,
+   "mag_maks": 6.8,
+   "mag_type_kosong": 0,
+   "kedalaman_kosong": 0,
+   "kedalaman_rata": 72.2,
+   "versi_maks": 1,
+   "kejadian_berrevisi": 0
+  }
+ ],
+ "lokasi_ringkas": [
+  {
+   "status_lokasi": "Luar daratan",
+   "n": 286,
+   "rata_jarak_sesar_km": 57.2
+  },
+  {
+   "status_lokasi": "Darat",
+   "n": 42,
+   "rata_jarak_sesar_km": 49.8
+  }
+ ],
+ "kamus_data": [
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "sumber_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "kode_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "nama_lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "negara",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "cara_ambil",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "format_data",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_sumber",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "url_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "tanggal_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "tanggal",
+   "data_type": "date"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "tahun",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "bulan",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "tahun_bulan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "nama_hari",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_waktu",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "akhir_pekan",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "wilayah_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "lat_bawah",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "lon_kiri",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "lat_tengah",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "lon_tengah",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "zona_perkiraan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "kabupaten_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "kabupaten",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "provinsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "kode_provinsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "luas_km2",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "penduduk_provinsi_ribu",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dim",
+   "table_name": "dim_wilayah_admin",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "tahun_penduduk",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "source_order",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "region_text",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "detail_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "n_versi",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "dq_warn_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "event_clean",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 18,
+   "column_name": "dq_checked_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "source_order",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "region_text",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "detail_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "n_versi",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "dq_error_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 18,
+   "column_name": "dq_warn_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "quarantine",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 19,
+   "column_name": "quarantined_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "rule",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "rule_code",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "rule",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "rule_name",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "rule",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "severity",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "rule",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "deskripsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "run_ts",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "rule_code",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "rule_name",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "severity",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "n_diperiksa",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "n_gagal",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "scorecard",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "persen_lolos",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "source_order",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 7,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 8,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 9,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 10,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 11,
+   "column_name": "region_text",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 12,
+   "column_name": "detail_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 13,
+   "column_name": "n_versi",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 14,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 15,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 16,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 17,
+   "column_name": "dq_error_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_event_checked",
+   "table_type": "VIEW",
+   "ordinal_position": 18,
+   "column_name": "dq_warn_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "run_ts",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "rule_code",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "rule_name",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "severity",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "n_diperiksa",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 7,
+   "column_name": "n_gagal",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "dq",
+   "table_name": "v_scorecard_terakhir",
+   "table_type": "VIEW",
+   "ordinal_position": 8,
+   "column_name": "persen_lolos",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "sumber_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "tanggal_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "wilayah_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "kelas_magnitudo",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "is_m5_plus",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "n_lembaga_mencatat",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "lembaga_lain",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "region_text",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 18,
+   "column_name": "n_versi",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 19,
+   "column_name": "dq_warn_codes",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "kabupaten_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "kabupaten",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "provinsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "status_lokasi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "jarak_ke_wilayah_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "nama_sesar_terdekat",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "jenis_sesar",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "jarak_sesar_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_gempa_lokasi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "penduduk_provinsi_ribu",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "pasangan_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "pasangan_lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "sumber_a",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_key_a",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "sumber_b",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "event_key_b",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "waktu_a",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "waktu_b",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "selisih_detik",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "selisih_detik_abs",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "jarak_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "magnitude_a",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "magnitude_b",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "mag_type_a",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "mag_type_b",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "selisih_mag",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "selisih_mag_abs",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 18,
+   "column_name": "kedalaman_a",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 19,
+   "column_name": "kedalaman_b",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 20,
+   "column_name": "selisih_kedalaman_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 21,
+   "column_name": "tanggal_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 22,
+   "column_name": "wilayah_key",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "fact_pasangan_kejadian",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 23,
+   "column_name": "is_m5_plus",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_bulanan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "tahun_bulan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_bulanan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_bulanan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "jumlah_gempa",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_bulanan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "jumlah_m5_plus",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "provinsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "perkiraan_jumlah_gempa",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "perkiraan_gempa_m5_plus",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "perkiraan_gempa_di_darat",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "magnitudo_terbesar",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_provinsi",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "penduduk_ribu",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "tahun_bulan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "perkiraan_gempa_m5",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "catatan_bmkg",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "catatan_usgs",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "catatan_emsc",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_m5_per_bulan",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "catatan_gfz",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "pasangan_lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "jumlah_pasangan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "rata_jarak_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "rata_selisih_detik",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "rata_selisih_magnitudo",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q1_selisih_pasangan",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "rata_selisih_kedalaman_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "jumlah_gempa_m5",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "dicatat_2_lembaga_atau_lebih",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "dicatat_4_lembaga",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "persen_2_atau_lebih",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "persen_4_lembaga",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 7,
+   "column_name": "periode_mulai",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q2_cakupan",
+   "table_type": "VIEW",
+   "ordinal_position": 8,
+   "column_name": "periode_selesai",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_frekuensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "zona_perkiraan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_frekuensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "jumlah_catatan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_frekuensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "perkiraan_jumlah_gempa",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_frekuensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "rata_magnitudo",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_inkonsistensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "zona_perkiraan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_inkonsistensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "jumlah_pasangan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_inkonsistensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "rata_jarak_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_q3_inkonsistensi_wilayah",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "rata_selisih_magnitudo",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "jumlah_catatan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "perkiraan_gempa_unik",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "jumlah_pasangan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "magnitudo_terbesar",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "data_mulai",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_ringkasan",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "data_sampai",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_sesar",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "kelompok_jarak_sesar",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_sesar",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "perkiraan_jumlah_gempa",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_kpi_sesar",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "rata_magnitudo",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "lembaga",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "waktu_wib",
+   "data_type": "timestamp without time zone"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 7,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 8,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 9,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 10,
+   "column_name": "kelas_magnitudo",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 11,
+   "column_name": "zona_perkiraan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 12,
+   "column_name": "provinsi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 13,
+   "column_name": "kabupaten",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 14,
+   "column_name": "status_lokasi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 15,
+   "column_name": "jarak_ke_wilayah_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 16,
+   "column_name": "nama_sesar_terdekat",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 17,
+   "column_name": "jarak_sesar_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 18,
+   "column_name": "n_lembaga_mencatat",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 19,
+   "column_name": "lembaga_lain",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 20,
+   "column_name": "keterangan_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "mart",
+   "table_name": "v_peta_gempa",
+   "table_type": "VIEW",
+   "ordinal_position": 21,
+   "column_name": "label_popup",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "ingested_file",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "file_name",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "ingested_file",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "sha256",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "ingested_file",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "record_count",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "ingested_file",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "ingested_file",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "started_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "finished_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "status",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "request_info",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "window_start",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "window_end",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "api_count",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "rows_fetched",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "rows_inserted",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "rows_duplicate",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "reconciled",
+   "data_type": "boolean"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "run_manifest",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "error",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_rekonsiliasi_lapisan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "cek",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_rekonsiliasi_lapisan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "kiri",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_rekonsiliasi_lapisan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "kanan",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_rekonsiliasi_lapisan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "hasil",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "jumlah_run",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "run_sukses",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "run_gagal",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 5,
+   "column_name": "persen_sukses",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_keberhasilan",
+   "table_type": "VIEW",
+   "ordinal_position": 6,
+   "column_name": "slo_95_persen",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_kesegaran",
+   "table_type": "VIEW",
+   "ordinal_position": 1,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_kesegaran",
+   "table_type": "VIEW",
+   "ordinal_position": 2,
+   "column_name": "sukses_terakhir",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_kesegaran",
+   "table_type": "VIEW",
+   "ordinal_position": 3,
+   "column_name": "jam_sejak_sukses",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "v_sli_kesegaran",
+   "table_type": "VIEW",
+   "ordinal_position": 4,
+   "column_name": "slo_24_jam",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "watermark",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "watermark",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "last_event_time",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "watermark",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "ops",
+   "table_name": "watermark",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "endpoint",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "source_file",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_url",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_url",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "raw_line",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "level",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "source_url",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_file",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_penduduk",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_url",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "ref_sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "ingested_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_url",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "record_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "raw",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "payload",
+   "data_type": "jsonb"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "level",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "kode",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "nama_asli",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "iso",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "geom_wkt",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "geom",
+   "data_type": "USER-DEFINED"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "batas_wilayah",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "endpoint",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "source_file",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "tanggal_wib",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "jam_wib",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "region",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "potensi",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "dirasakan",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "bmkg_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "unid",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "updated_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "region",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "author",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "event_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "emsc_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "event_key",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "source",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "source_order",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "region_text",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "detail_sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "n_versi",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "event_all",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "mag_author",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "author",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "catalog",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "contributor",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "contributor_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "location_name",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 16,
+   "column_name": "event_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 17,
+   "column_name": "column_count",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "gfz_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 18,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "provinsi_bps",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "tahun",
+   "data_type": "integer"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "penduduk_ribu",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "sumber",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "penduduk_provinsi",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "sesar_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "nama_sesar",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "slip_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "laju_geser_mm_tahun",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "katalog",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "geom_wkt",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "geom",
+   "data_type": "USER-DEFINED"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "sesar",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "record_hash",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 1,
+   "column_name": "raw_id",
+   "data_type": "bigint"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 2,
+   "column_name": "run_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 3,
+   "column_name": "event_id",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 4,
+   "column_name": "event_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 5,
+   "column_name": "updated_time_utc",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 6,
+   "column_name": "latitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 7,
+   "column_name": "longitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 8,
+   "column_name": "depth_km",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 9,
+   "column_name": "magnitude",
+   "data_type": "numeric"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 10,
+   "column_name": "mag_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 11,
+   "column_name": "place",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 12,
+   "column_name": "status",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 13,
+   "column_name": "event_type",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 14,
+   "column_name": "net",
+   "data_type": "text"
+  },
+  {
+   "table_schema": "stg",
+   "table_name": "usgs_event",
+   "table_type": "BASE TABLE",
+   "ordinal_position": 15,
+   "column_name": "record_hash",
+   "data_type": "text"
+  }
+ ],
+ "objek_per_skema": [
+  {
+   "table_schema": "dim",
+   "table_type": "BASE TABLE",
+   "n": 4
+  },
+  {
+   "table_schema": "dq",
+   "table_type": "BASE TABLE",
+   "n": 4
+  },
+  {
+   "table_schema": "dq",
+   "table_type": "VIEW",
+   "n": 2
+  },
+  {
+   "table_schema": "mart",
+   "table_type": "BASE TABLE",
+   "n": 3
+  },
+  {
+   "table_schema": "mart",
+   "table_type": "VIEW",
+   "n": 10
+  },
+  {
+   "table_schema": "ops",
+   "table_type": "BASE TABLE",
+   "n": 3
+  },
+  {
+   "table_schema": "ops",
+   "table_type": "VIEW",
+   "n": 3
+  },
+  {
+   "table_schema": "raw",
+   "table_type": "BASE TABLE",
+   "n": 7
+  },
+  {
+   "table_schema": "stg",
+   "table_type": "BASE TABLE",
+   "n": 8
+  }
+ ],
+ "ukuran": [
+  {
+   "ukuran_db": "38 MB",
+   "versi_postgres": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+   "versi_postgis": "3.6.2"
+  }
+ ],
+ "ukuran_tabel": [
+  {
+   "tabel": "stg.batas_wilayah",
+   "baris_perkiraan": 553,
+   "ukuran": "12 MB"
+  },
+  {
+   "tabel": "public.spatial_ref_sys",
+   "baris_perkiraan": 8500,
+   "ukuran": "7144 kB"
+  },
+  {
+   "tabel": "raw.ref_batas_wilayah",
+   "baris_perkiraan": 553,
+   "ukuran": "6560 kB"
+  },
+  {
+   "tabel": "dim.dim_waktu",
+   "baris_perkiraan": 4018,
+   "ukuran": "416 kB"
+  },
+  {
+   "tabel": "raw.ref_sesar",
+   "baris_perkiraan": 265,
+   "ukuran": "312 kB"
+  },
+  {
+   "tabel": "raw.usgs_event",
+   "baris_perkiraan": 93,
+   "ukuran": "192 kB"
+  },
+  {
+   "tabel": "mart.fact_pasangan_kejadian",
+   "baris_perkiraan": 331,
+   "ukuran": "160 kB"
+  },
+  {
+   "tabel": "dq.event_clean",
+   "baris_perkiraan": 328,
+   "ukuran": "152 kB"
+  },
+  {
+   "tabel": "stg.event_all",
+   "baris_perkiraan": 328,
+   "ukuran": "152 kB"
+  },
+  {
+   "tabel": "raw.emsc_event",
+   "baris_perkiraan": 94,
+   "ukuran": "152 kB"
+  },
+  {
+   "tabel": "stg.sesar",
+   "baris_perkiraan": 265,
+   "ukuran": "152 kB"
+  },
+  {
+   "tabel": "raw.gfz_event",
+   "baris_perkiraan": 91,
+   "ukuran": "144 kB"
+  },
+  {
+   "tabel": "dim.dim_wilayah",
+   "baris_perkiraan": 817,
+   "ukuran": "144 kB"
+  },
+  {
+   "tabel": "mart.fact_gempa",
+   "baris_perkiraan": 328,
+   "ukuran": "128 kB"
+  },
+  {
+   "tabel": "mart.fact_gempa_lokasi",
+   "baris_perkiraan": 328,
+   "ukuran": "128 kB"
+  }
+ ],
+ "contoh_pasangan": [
+  {
+   "pasangan_lembaga": "BMKG-EMSC",
+   "waktu_wib": "2026-11-21 16:42:11",
+   "magnitude_a": 7.2,
+   "magnitude_b": 6.8,
+   "selisih_detik": -0.93,
+   "jarak_km": 19.33,
+   "kedalaman_a": 125.0,
+   "kedalaman_b": 139.3,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "BMKG-GFZ",
+   "waktu_wib": "2026-11-21 16:42:11",
+   "magnitude_a": 7.2,
+   "magnitude_b": 6.79,
+   "selisih_detik": -3.06,
+   "jarak_km": 31.6,
+   "kedalaman_a": 125.0,
+   "kedalaman_b": 116.0,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "BMKG-USGS",
+   "waktu_wib": "2026-11-21 16:42:11",
+   "magnitude_a": 7.2,
+   "magnitude_b": 6.8,
+   "selisih_detik": -1.88,
+   "jarak_km": 16.76,
+   "kedalaman_a": 125.0,
+   "kedalaman_b": 132.06,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "BMKG-GFZ",
+   "waktu_wib": "2026-11-17 04:11:20",
+   "magnitude_a": 7.1,
+   "magnitude_b": 6.57,
+   "selisih_detik": -0.7,
+   "jarak_km": 19.33,
+   "kedalaman_a": 115.0,
+   "kedalaman_b": 53.9,
+   "kabupaten": "Kota Tual",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "BMKG-EMSC",
+   "waktu_wib": "2026-11-17 04:11:20",
+   "magnitude_a": 7.1,
+   "magnitude_b": 6.6,
+   "selisih_detik": -0.6,
+   "jarak_km": 18.11,
+   "kedalaman_a": 115.0,
+   "kedalaman_b": 57.5,
+   "kabupaten": "Kota Tual",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "BMKG-USGS",
+   "waktu_wib": "2026-11-17 04:11:20",
+   "magnitude_a": 7.1,
+   "magnitude_b": 6.6,
+   "selisih_detik": 0.489,
+   "jarak_km": 15.2,
+   "kedalaman_a": 115.0,
+   "kedalaman_b": 68.0,
+   "kabupaten": "Kota Tual",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "USGS-EMSC",
+   "waktu_wib": "2026-11-21 16:42:09.120000",
+   "magnitude_a": 6.8,
+   "magnitude_b": 6.8,
+   "selisih_detik": 0.95,
+   "jarak_km": 9.13,
+   "kedalaman_a": 132.06,
+   "kedalaman_b": 139.3,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku"
+  },
+  {
+   "pasangan_lembaga": "EMSC-GFZ",
+   "waktu_wib": "2026-11-21 16:42:10.070000",
+   "magnitude_a": 6.8,
+   "magnitude_b": 6.79,
+   "selisih_detik": -2.13,
+   "jarak_km": 12.71,
+   "kedalaman_a": 139.3,
+   "kedalaman_b": 116.0,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku"
+  }
+ ],
+ "gempa_terbesar": [
+  {
+   "lembaga": "BMKG",
+   "waktu_wib": "2026-11-21 16:42:11",
+   "magnitude": 7.2,
+   "mag_type": null,
+   "depth_km": 125.0,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "BMKG",
+   "waktu_wib": "2026-11-17 04:11:20",
+   "magnitude": 7.1,
+   "mag_type": null,
+   "depth_km": 115.0,
+   "kabupaten": "Kota Tual",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "EMSC",
+   "waktu_wib": "2026-11-21 16:42:10.070000",
+   "magnitude": 6.8,
+   "mag_type": "mw",
+   "depth_km": 139.3,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "USGS",
+   "waktu_wib": "2026-11-21 16:42:09.120000",
+   "magnitude": 6.8,
+   "mag_type": "mww",
+   "depth_km": 132.06,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "GFZ",
+   "waktu_wib": "2026-11-21 16:42:07.940000",
+   "magnitude": 6.79,
+   "mag_type": "Mw",
+   "depth_km": 116.0,
+   "kabupaten": "Maluku Barat Daya",
+   "provinsi": "Maluku",
+   "status_lokasi": "Darat",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "EMSC",
+   "waktu_wib": "2026-11-17 04:11:19.400000",
+   "magnitude": 6.6,
+   "mag_type": "mw",
+   "depth_km": 57.5,
+   "kabupaten": "Maluku Tenggara Barat",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "USGS",
+   "waktu_wib": "2026-11-17 04:11:20.489000",
+   "magnitude": 6.6,
+   "mag_type": "mww",
+   "depth_km": 68.0,
+   "kabupaten": "Kota Tual",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  },
+  {
+   "lembaga": "GFZ",
+   "waktu_wib": "2026-11-17 04:11:19.300000",
+   "magnitude": 6.57,
+   "mag_type": "Mw",
+   "depth_km": 53.9,
+   "kabupaten": "Maluku Tenggara Barat",
+   "provinsi": "Maluku",
+   "status_lokasi": "Luar daratan",
+   "n_lembaga_mencatat": 4
+  }
+ ]
+}

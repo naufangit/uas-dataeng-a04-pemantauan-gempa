@@ -1,0 +1,47 @@
+===[Environment Settings - hop-run.bat]===================================
+
+Java identified as "C:\Program Files\Java\jdk-21.0.12\bin\java"
+
+HOP_OPTIONS="-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED
+
+
+Consolidated parameters to pass to HopRun are
+-j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+
+Command to start HopRun will be:
+"C:\Program Files\Java\jdk-21.0.12\bin\java" -classpath lib\core\*;lib\spark-client\*;lib\swt\win64\* -Djava.library.path=lib\core "-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.apache.hop.run.HopRun -j project_UAS_A04_DatEng -r local -f C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf -l Basic
+
+===[Starting HopRun]=========================================================
+2026/12/09 11:06:12 - HopRun - Enabling project 'project_UAS_A04_DatEng'
+2026/12/09 11:06:12 - HopRun - Two-way password encoder initialized with plugin ID 'Hop' for project 'project_UAS_A04_DatEng'
+2026/12/09 11:06:12 - HopRun - Starting workflow: C:\Users\ASUS\Desktop\gempa_uas\project_UAS_A04_DatEng\workflow\wf_ingestion.hwf
+2026/12/09 11:06:12 - General - Using execution information location 'local-audit' (logChannelId=d2179d94-1656-4e3c-8d7e-646984d32d6d)
+2026/12/09 11:06:13 - wf_ingestion - Start of workflow execution
+2026/12/09 11:06:13 - wf_ingestion - Starting action [Start]
+2026/12/09 11:06:13 - wf_ingestion - Finished action [Start] (result=[true])
+2026/12/09 11:06:13 - wf_ingestion - Starting action [Shell]
+2026/12/09 11:06:13 - Shell - Running on platform : Windows 11
+2026/12/09 11:06:13 - Shell - Executing command : cmd.exe /C "C:\Users\ASUS\AppData\Local\Temp\hop_61030d1a-1666-44d1-962e-fc5bb40bcdf6shell.bat"
+2026/12/09 11:06:13 - Shell - (stdout) 
+2026/12/09 11:06:13 - Shell - (stdout) C:\Users\ASUS\Desktop\apache-hop-client-2.19.0\hop>cd /d "C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion" 
+2026/12/09 11:06:13 - Shell - (stdout) 
+2026/12/09 11:06:13 - Shell - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python scripts\poll_bmkg.py --once   || exit /b 1 
+2026/12/09 11:08:08 - Shell - (stdout) [INFO] Mulai. Folder: C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion\data_raw\bmkg
+2026/12/09 11:08:08 - Shell - (stdout) [2026-12-09 04:06:14 UTC] run 0802343bff62: autogempa=unchanged, gempaterkini=failed, gempadirasakan=failed
+2026/12/09 11:08:08 - Shell - (stdout) [INFO] Selesai.
+2026/12/09 11:08:08 - Shell - (stdout) 
+2026/12/09 11:08:08 - Shell - (stdout) C:\Users\ASUS\Desktop\gempa_uas\gempa_ingestion>python ingestion\ingest.py run   || exit /b 1 
+2026/12/09 11:08:11 - Shell - (stdout) [04:08:11] run f81458bfb34f -> bmkg, usgs, emsc, gfz
+2026/12/09 11:08:11 - Shell - (stdout) [04:08:11] bmkg  : 0 file baru, 0 record, 0 masuk, 0 duplikat, rekonsiliasi=OK
+2026/12/09 11:08:27 - Shell - (stdout) [04:08:27] usgs  : GAGAL -> RuntimeError: gagal mengambil https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-06T03%3A10%3A09&endtime=2026-12-10T04%3A08%3A11&minmagnitude=4.5&minlatitude=-11&maxlatitude=6&minlongitude=94&maxlongitude=142 -> URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+2026/12/09 11:08:42 - Shell - (stdout) [04:08:42] emsc  : GAGAL -> RuntimeError: gagal mengambil https://www.seismicportal.eu/fdsnws/event/1/query?format=json&starttime=2026-12-06T03%3A10%3A06&endtime=2026-12-10T04%3A08%3A27&minmagnitude=4.5&minlatitude=-11&maxlatitude=6&minlongitude=94&maxlongitude=142 -> URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+2026/12/09 11:08:57 - Shell - (stdout) [04:08:57] gfz   : GAGAL -> RuntimeError: gagal mengambil https://geofon.gfz.de/fdsnws/event/1/query?format=text&starttime=2026-12-05T12%3A55%3A59&endtime=2026-12-10T04%3A08%3A42&minmagnitude=4.5&minlatitude=-11&maxlatitude=6&minlongitude=94&maxlongitude=142 -> URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+2026/12/09 11:08:57 - Shell - (stdout) [04:08:57] Selesai dengan kegagalan (lihat ops.run_manifest).
+2026/12/09 11:08:57 - wf_ingestion - Finished action [Shell] (result=[false])
+2026/12/09 11:08:57 - wf_ingestion - Starting action [Abort workflow]
+2026/12/09 11:08:57 - Abort workflow - ERROR: Aborting workflow.
+2026/12/09 11:08:57 - wf_ingestion - Stop workflow execution
+2026/12/09 11:08:57 - wf_ingestion - Finished action [Abort workflow] (result=[false])
+2026/12/09 11:08:57 - wf_ingestion - Workflow execution finished
+2026/12/09 11:08:57 - wf_ingestion - Workflow duration : 164.518 seconds [  2' 44.518" ]
+HopRun exit.
