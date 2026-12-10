@@ -1,0 +1,419 @@
+﻿table_schema,table_name,table_type,ordinal_position,column_name,data_type
+dim,dim_sumber,BASE TABLE,1,sumber_key,integer
+dim,dim_sumber,BASE TABLE,2,kode_sumber,text
+dim,dim_sumber,BASE TABLE,3,nama_lembaga,text
+dim,dim_sumber,BASE TABLE,4,negara,text
+dim,dim_sumber,BASE TABLE,5,cara_ambil,text
+dim,dim_sumber,BASE TABLE,6,format_data,text
+dim,dim_sumber,BASE TABLE,7,url_sumber,text
+dim,dim_waktu,BASE TABLE,1,tanggal_key,integer
+dim,dim_waktu,BASE TABLE,2,tanggal,date
+dim,dim_waktu,BASE TABLE,3,tahun,integer
+dim,dim_waktu,BASE TABLE,4,bulan,integer
+dim,dim_waktu,BASE TABLE,5,tahun_bulan,text
+dim,dim_waktu,BASE TABLE,6,nama_hari,text
+dim,dim_waktu,BASE TABLE,7,akhir_pekan,integer
+dim,dim_wilayah,BASE TABLE,1,wilayah_key,integer
+dim,dim_wilayah,BASE TABLE,2,lat_bawah,numeric
+dim,dim_wilayah,BASE TABLE,3,lon_kiri,numeric
+dim,dim_wilayah,BASE TABLE,4,lat_tengah,numeric
+dim,dim_wilayah,BASE TABLE,5,lon_tengah,numeric
+dim,dim_wilayah,BASE TABLE,6,zona_perkiraan,text
+dim,dim_wilayah_admin,BASE TABLE,1,kabupaten_key,text
+dim,dim_wilayah_admin,BASE TABLE,2,kabupaten,text
+dim,dim_wilayah_admin,BASE TABLE,3,provinsi,text
+dim,dim_wilayah_admin,BASE TABLE,4,kode_provinsi,text
+dim,dim_wilayah_admin,BASE TABLE,5,luas_km2,numeric
+dim,dim_wilayah_admin,BASE TABLE,6,penduduk_provinsi_ribu,numeric
+dim,dim_wilayah_admin,BASE TABLE,7,tahun_penduduk,integer
+dq,event_clean,BASE TABLE,1,event_key,text
+dq,event_clean,BASE TABLE,2,source,text
+dq,event_clean,BASE TABLE,3,source_order,integer
+dq,event_clean,BASE TABLE,4,event_id,text
+dq,event_clean,BASE TABLE,5,event_time_utc,timestamp with time zone
+dq,event_clean,BASE TABLE,6,latitude,numeric
+dq,event_clean,BASE TABLE,7,longitude,numeric
+dq,event_clean,BASE TABLE,8,depth_km,numeric
+dq,event_clean,BASE TABLE,9,magnitude,numeric
+dq,event_clean,BASE TABLE,10,mag_type,text
+dq,event_clean,BASE TABLE,11,region_text,text
+dq,event_clean,BASE TABLE,12,detail_sumber,text
+dq,event_clean,BASE TABLE,13,n_versi,integer
+dq,event_clean,BASE TABLE,14,raw_id,bigint
+dq,event_clean,BASE TABLE,15,run_id,text
+dq,event_clean,BASE TABLE,16,record_hash,text
+dq,event_clean,BASE TABLE,17,dq_warn_codes,text
+dq,event_clean,BASE TABLE,18,dq_checked_at,timestamp with time zone
+dq,quarantine,BASE TABLE,1,event_key,text
+dq,quarantine,BASE TABLE,2,source,text
+dq,quarantine,BASE TABLE,3,source_order,integer
+dq,quarantine,BASE TABLE,4,event_id,text
+dq,quarantine,BASE TABLE,5,event_time_utc,timestamp with time zone
+dq,quarantine,BASE TABLE,6,latitude,numeric
+dq,quarantine,BASE TABLE,7,longitude,numeric
+dq,quarantine,BASE TABLE,8,depth_km,numeric
+dq,quarantine,BASE TABLE,9,magnitude,numeric
+dq,quarantine,BASE TABLE,10,mag_type,text
+dq,quarantine,BASE TABLE,11,region_text,text
+dq,quarantine,BASE TABLE,12,detail_sumber,text
+dq,quarantine,BASE TABLE,13,n_versi,integer
+dq,quarantine,BASE TABLE,14,raw_id,bigint
+dq,quarantine,BASE TABLE,15,run_id,text
+dq,quarantine,BASE TABLE,16,record_hash,text
+dq,quarantine,BASE TABLE,17,dq_error_codes,text
+dq,quarantine,BASE TABLE,18,dq_warn_codes,text
+dq,quarantine,BASE TABLE,19,quarantined_at,timestamp with time zone
+dq,rule,BASE TABLE,1,rule_code,text
+dq,rule,BASE TABLE,2,rule_name,text
+dq,rule,BASE TABLE,3,severity,text
+dq,rule,BASE TABLE,4,deskripsi,text
+dq,scorecard,BASE TABLE,1,run_ts,timestamp with time zone
+dq,scorecard,BASE TABLE,2,source,text
+dq,scorecard,BASE TABLE,3,rule_code,text
+dq,scorecard,BASE TABLE,4,rule_name,text
+dq,scorecard,BASE TABLE,5,severity,text
+dq,scorecard,BASE TABLE,6,n_diperiksa,bigint
+dq,scorecard,BASE TABLE,7,n_gagal,bigint
+dq,scorecard,BASE TABLE,8,persen_lolos,numeric
+dq,v_event_checked,VIEW,1,event_key,text
+dq,v_event_checked,VIEW,2,source,text
+dq,v_event_checked,VIEW,3,source_order,integer
+dq,v_event_checked,VIEW,4,event_id,text
+dq,v_event_checked,VIEW,5,event_time_utc,timestamp with time zone
+dq,v_event_checked,VIEW,6,latitude,numeric
+dq,v_event_checked,VIEW,7,longitude,numeric
+dq,v_event_checked,VIEW,8,depth_km,numeric
+dq,v_event_checked,VIEW,9,magnitude,numeric
+dq,v_event_checked,VIEW,10,mag_type,text
+dq,v_event_checked,VIEW,11,region_text,text
+dq,v_event_checked,VIEW,12,detail_sumber,text
+dq,v_event_checked,VIEW,13,n_versi,integer
+dq,v_event_checked,VIEW,14,raw_id,bigint
+dq,v_event_checked,VIEW,15,run_id,text
+dq,v_event_checked,VIEW,16,record_hash,text
+dq,v_event_checked,VIEW,17,dq_error_codes,text
+dq,v_event_checked,VIEW,18,dq_warn_codes,text
+dq,v_scorecard_terakhir,VIEW,1,run_ts,timestamp with time zone
+dq,v_scorecard_terakhir,VIEW,2,source,text
+dq,v_scorecard_terakhir,VIEW,3,rule_code,text
+dq,v_scorecard_terakhir,VIEW,4,rule_name,text
+dq,v_scorecard_terakhir,VIEW,5,severity,text
+dq,v_scorecard_terakhir,VIEW,6,n_diperiksa,bigint
+dq,v_scorecard_terakhir,VIEW,7,n_gagal,bigint
+dq,v_scorecard_terakhir,VIEW,8,persen_lolos,numeric
+mart,fact_gempa,BASE TABLE,1,event_key,text
+mart,fact_gempa,BASE TABLE,2,sumber_key,integer
+mart,fact_gempa,BASE TABLE,3,tanggal_key,integer
+mart,fact_gempa,BASE TABLE,4,wilayah_key,integer
+mart,fact_gempa,BASE TABLE,5,source,text
+mart,fact_gempa,BASE TABLE,6,event_id,text
+mart,fact_gempa,BASE TABLE,7,event_time_utc,timestamp with time zone
+mart,fact_gempa,BASE TABLE,8,latitude,numeric
+mart,fact_gempa,BASE TABLE,9,longitude,numeric
+mart,fact_gempa,BASE TABLE,10,depth_km,numeric
+mart,fact_gempa,BASE TABLE,11,magnitude,numeric
+mart,fact_gempa,BASE TABLE,12,mag_type,text
+mart,fact_gempa,BASE TABLE,13,kelas_magnitudo,text
+mart,fact_gempa,BASE TABLE,14,is_m5_plus,integer
+mart,fact_gempa,BASE TABLE,15,n_lembaga_mencatat,integer
+mart,fact_gempa,BASE TABLE,16,lembaga_lain,text
+mart,fact_gempa,BASE TABLE,17,region_text,text
+mart,fact_gempa,BASE TABLE,18,n_versi,integer
+mart,fact_gempa,BASE TABLE,19,dq_warn_codes,text
+mart,fact_gempa_lokasi,BASE TABLE,1,event_key,text
+mart,fact_gempa_lokasi,BASE TABLE,2,source,text
+mart,fact_gempa_lokasi,BASE TABLE,3,kabupaten_key,text
+mart,fact_gempa_lokasi,BASE TABLE,4,kabupaten,text
+mart,fact_gempa_lokasi,BASE TABLE,5,provinsi,text
+mart,fact_gempa_lokasi,BASE TABLE,6,status_lokasi,text
+mart,fact_gempa_lokasi,BASE TABLE,7,jarak_ke_wilayah_km,numeric
+mart,fact_gempa_lokasi,BASE TABLE,8,nama_sesar_terdekat,text
+mart,fact_gempa_lokasi,BASE TABLE,9,jenis_sesar,text
+mart,fact_gempa_lokasi,BASE TABLE,10,jarak_sesar_km,numeric
+mart,fact_gempa_lokasi,BASE TABLE,11,penduduk_provinsi_ribu,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,1,pasangan_key,text
+mart,fact_pasangan_kejadian,BASE TABLE,2,pasangan_lembaga,text
+mart,fact_pasangan_kejadian,BASE TABLE,3,sumber_a,text
+mart,fact_pasangan_kejadian,BASE TABLE,4,event_key_a,text
+mart,fact_pasangan_kejadian,BASE TABLE,5,sumber_b,text
+mart,fact_pasangan_kejadian,BASE TABLE,6,event_key_b,text
+mart,fact_pasangan_kejadian,BASE TABLE,7,waktu_a,timestamp with time zone
+mart,fact_pasangan_kejadian,BASE TABLE,8,waktu_b,timestamp with time zone
+mart,fact_pasangan_kejadian,BASE TABLE,9,selisih_detik,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,10,selisih_detik_abs,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,11,jarak_km,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,12,magnitude_a,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,13,magnitude_b,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,14,mag_type_a,text
+mart,fact_pasangan_kejadian,BASE TABLE,15,mag_type_b,text
+mart,fact_pasangan_kejadian,BASE TABLE,16,selisih_mag,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,17,selisih_mag_abs,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,18,kedalaman_a,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,19,kedalaman_b,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,20,selisih_kedalaman_km,numeric
+mart,fact_pasangan_kejadian,BASE TABLE,21,tanggal_key,integer
+mart,fact_pasangan_kejadian,BASE TABLE,22,wilayah_key,integer
+mart,fact_pasangan_kejadian,BASE TABLE,23,is_m5_plus,integer
+mart,v_kpi_bulanan,VIEW,1,tahun_bulan,text
+mart,v_kpi_bulanan,VIEW,2,lembaga,text
+mart,v_kpi_bulanan,VIEW,3,jumlah_gempa,bigint
+mart,v_kpi_bulanan,VIEW,4,jumlah_m5_plus,bigint
+mart,v_kpi_provinsi,VIEW,1,provinsi,text
+mart,v_kpi_provinsi,VIEW,2,perkiraan_jumlah_gempa,numeric
+mart,v_kpi_provinsi,VIEW,3,perkiraan_gempa_m5_plus,numeric
+mart,v_kpi_provinsi,VIEW,4,perkiraan_gempa_di_darat,numeric
+mart,v_kpi_provinsi,VIEW,5,magnitudo_terbesar,numeric
+mart,v_kpi_provinsi,VIEW,6,penduduk_ribu,numeric
+mart,v_kpi_q1_m5_per_bulan,VIEW,1,tahun_bulan,text
+mart,v_kpi_q1_m5_per_bulan,VIEW,2,perkiraan_gempa_m5,numeric
+mart,v_kpi_q1_m5_per_bulan,VIEW,3,catatan_bmkg,bigint
+mart,v_kpi_q1_m5_per_bulan,VIEW,4,catatan_usgs,bigint
+mart,v_kpi_q1_m5_per_bulan,VIEW,5,catatan_emsc,bigint
+mart,v_kpi_q1_m5_per_bulan,VIEW,6,catatan_gfz,bigint
+mart,v_kpi_q1_selisih_pasangan,VIEW,1,pasangan_lembaga,text
+mart,v_kpi_q1_selisih_pasangan,VIEW,2,jumlah_pasangan,bigint
+mart,v_kpi_q1_selisih_pasangan,VIEW,3,rata_jarak_km,numeric
+mart,v_kpi_q1_selisih_pasangan,VIEW,4,rata_selisih_detik,numeric
+mart,v_kpi_q1_selisih_pasangan,VIEW,5,rata_selisih_magnitudo,numeric
+mart,v_kpi_q1_selisih_pasangan,VIEW,6,rata_selisih_kedalaman_km,numeric
+mart,v_kpi_q2_cakupan,VIEW,1,lembaga,text
+mart,v_kpi_q2_cakupan,VIEW,2,jumlah_gempa_m5,bigint
+mart,v_kpi_q2_cakupan,VIEW,3,dicatat_2_lembaga_atau_lebih,bigint
+mart,v_kpi_q2_cakupan,VIEW,4,dicatat_4_lembaga,bigint
+mart,v_kpi_q2_cakupan,VIEW,5,persen_2_atau_lebih,numeric
+mart,v_kpi_q2_cakupan,VIEW,6,persen_4_lembaga,numeric
+mart,v_kpi_q2_cakupan,VIEW,7,periode_mulai,timestamp with time zone
+mart,v_kpi_q2_cakupan,VIEW,8,periode_selesai,timestamp with time zone
+mart,v_kpi_q3_frekuensi_wilayah,VIEW,1,zona_perkiraan,text
+mart,v_kpi_q3_frekuensi_wilayah,VIEW,2,jumlah_catatan,bigint
+mart,v_kpi_q3_frekuensi_wilayah,VIEW,3,perkiraan_jumlah_gempa,numeric
+mart,v_kpi_q3_frekuensi_wilayah,VIEW,4,rata_magnitudo,numeric
+mart,v_kpi_q3_inkonsistensi_wilayah,VIEW,1,zona_perkiraan,text
+mart,v_kpi_q3_inkonsistensi_wilayah,VIEW,2,jumlah_pasangan,bigint
+mart,v_kpi_q3_inkonsistensi_wilayah,VIEW,3,rata_jarak_km,numeric
+mart,v_kpi_q3_inkonsistensi_wilayah,VIEW,4,rata_selisih_magnitudo,numeric
+mart,v_kpi_ringkasan,VIEW,1,jumlah_catatan,bigint
+mart,v_kpi_ringkasan,VIEW,2,perkiraan_gempa_unik,numeric
+mart,v_kpi_ringkasan,VIEW,3,jumlah_pasangan,bigint
+mart,v_kpi_ringkasan,VIEW,4,magnitudo_terbesar,numeric
+mart,v_kpi_ringkasan,VIEW,5,data_mulai,timestamp with time zone
+mart,v_kpi_ringkasan,VIEW,6,data_sampai,timestamp with time zone
+mart,v_kpi_sesar,VIEW,1,kelompok_jarak_sesar,text
+mart,v_kpi_sesar,VIEW,2,perkiraan_jumlah_gempa,numeric
+mart,v_kpi_sesar,VIEW,3,rata_magnitudo,numeric
+mart,v_peta_gempa,VIEW,1,event_key,text
+mart,v_peta_gempa,VIEW,2,lembaga,text
+mart,v_peta_gempa,VIEW,3,event_time_utc,timestamp with time zone
+mart,v_peta_gempa,VIEW,4,waktu_wib,timestamp without time zone
+mart,v_peta_gempa,VIEW,5,latitude,numeric
+mart,v_peta_gempa,VIEW,6,longitude,numeric
+mart,v_peta_gempa,VIEW,7,magnitude,numeric
+mart,v_peta_gempa,VIEW,8,mag_type,text
+mart,v_peta_gempa,VIEW,9,depth_km,numeric
+mart,v_peta_gempa,VIEW,10,kelas_magnitudo,text
+mart,v_peta_gempa,VIEW,11,zona_perkiraan,text
+mart,v_peta_gempa,VIEW,12,provinsi,text
+mart,v_peta_gempa,VIEW,13,kabupaten,text
+mart,v_peta_gempa,VIEW,14,status_lokasi,text
+mart,v_peta_gempa,VIEW,15,jarak_ke_wilayah_km,numeric
+mart,v_peta_gempa,VIEW,16,nama_sesar_terdekat,text
+mart,v_peta_gempa,VIEW,17,jarak_sesar_km,numeric
+mart,v_peta_gempa,VIEW,18,n_lembaga_mencatat,integer
+mart,v_peta_gempa,VIEW,19,lembaga_lain,text
+mart,v_peta_gempa,VIEW,20,keterangan_sumber,text
+mart,v_peta_gempa,VIEW,21,label_popup,text
+ops,ingested_file,BASE TABLE,1,file_name,text
+ops,ingested_file,BASE TABLE,2,sha256,text
+ops,ingested_file,BASE TABLE,3,record_count,integer
+ops,ingested_file,BASE TABLE,4,run_id,text
+ops,ingested_file,BASE TABLE,5,ingested_at,timestamp with time zone
+ops,run_manifest,BASE TABLE,1,run_id,text
+ops,run_manifest,BASE TABLE,2,source,text
+ops,run_manifest,BASE TABLE,3,started_at,timestamp with time zone
+ops,run_manifest,BASE TABLE,4,finished_at,timestamp with time zone
+ops,run_manifest,BASE TABLE,5,status,text
+ops,run_manifest,BASE TABLE,6,request_info,text
+ops,run_manifest,BASE TABLE,7,window_start,timestamp with time zone
+ops,run_manifest,BASE TABLE,8,window_end,timestamp with time zone
+ops,run_manifest,BASE TABLE,9,api_count,integer
+ops,run_manifest,BASE TABLE,10,rows_fetched,integer
+ops,run_manifest,BASE TABLE,11,rows_inserted,integer
+ops,run_manifest,BASE TABLE,12,rows_duplicate,integer
+ops,run_manifest,BASE TABLE,13,reconciled,boolean
+ops,run_manifest,BASE TABLE,14,error,text
+ops,v_rekonsiliasi_lapisan,VIEW,1,cek,text
+ops,v_rekonsiliasi_lapisan,VIEW,2,kiri,bigint
+ops,v_rekonsiliasi_lapisan,VIEW,3,kanan,bigint
+ops,v_rekonsiliasi_lapisan,VIEW,4,hasil,text
+ops,v_sli_keberhasilan,VIEW,1,source,text
+ops,v_sli_keberhasilan,VIEW,2,jumlah_run,bigint
+ops,v_sli_keberhasilan,VIEW,3,run_sukses,bigint
+ops,v_sli_keberhasilan,VIEW,4,run_gagal,bigint
+ops,v_sli_keberhasilan,VIEW,5,persen_sukses,numeric
+ops,v_sli_keberhasilan,VIEW,6,slo_95_persen,text
+ops,v_sli_kesegaran,VIEW,1,source,text
+ops,v_sli_kesegaran,VIEW,2,sukses_terakhir,timestamp with time zone
+ops,v_sli_kesegaran,VIEW,3,jam_sejak_sukses,numeric
+ops,v_sli_kesegaran,VIEW,4,slo_24_jam,text
+ops,watermark,BASE TABLE,1,source,text
+ops,watermark,BASE TABLE,2,last_event_time,timestamp with time zone
+ops,watermark,BASE TABLE,3,updated_at,timestamp with time zone
+ops,watermark,BASE TABLE,4,run_id,text
+raw,bmkg_event,BASE TABLE,1,raw_id,bigint
+raw,bmkg_event,BASE TABLE,2,run_id,text
+raw,bmkg_event,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,bmkg_event,BASE TABLE,4,endpoint,text
+raw,bmkg_event,BASE TABLE,5,source_file,text
+raw,bmkg_event,BASE TABLE,6,record_hash,text
+raw,bmkg_event,BASE TABLE,7,payload,jsonb
+raw,emsc_event,BASE TABLE,1,raw_id,bigint
+raw,emsc_event,BASE TABLE,2,run_id,text
+raw,emsc_event,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,emsc_event,BASE TABLE,4,source_url,text
+raw,emsc_event,BASE TABLE,5,record_key,text
+raw,emsc_event,BASE TABLE,6,record_hash,text
+raw,emsc_event,BASE TABLE,7,payload,jsonb
+raw,gfz_event,BASE TABLE,1,raw_id,bigint
+raw,gfz_event,BASE TABLE,2,run_id,text
+raw,gfz_event,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,gfz_event,BASE TABLE,4,source_url,text
+raw,gfz_event,BASE TABLE,5,record_key,text
+raw,gfz_event,BASE TABLE,6,record_hash,text
+raw,gfz_event,BASE TABLE,7,payload,jsonb
+raw,gfz_event,BASE TABLE,8,raw_line,text
+raw,ref_batas_wilayah,BASE TABLE,1,raw_id,bigint
+raw,ref_batas_wilayah,BASE TABLE,2,run_id,text
+raw,ref_batas_wilayah,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,ref_batas_wilayah,BASE TABLE,4,level,text
+raw,ref_batas_wilayah,BASE TABLE,5,source_url,text
+raw,ref_batas_wilayah,BASE TABLE,6,record_key,text
+raw,ref_batas_wilayah,BASE TABLE,7,record_hash,text
+raw,ref_batas_wilayah,BASE TABLE,8,payload,jsonb
+raw,ref_penduduk,BASE TABLE,1,raw_id,bigint
+raw,ref_penduduk,BASE TABLE,2,run_id,text
+raw,ref_penduduk,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,ref_penduduk,BASE TABLE,4,source_file,text
+raw,ref_penduduk,BASE TABLE,5,record_key,text
+raw,ref_penduduk,BASE TABLE,6,record_hash,text
+raw,ref_penduduk,BASE TABLE,7,payload,jsonb
+raw,ref_sesar,BASE TABLE,1,raw_id,bigint
+raw,ref_sesar,BASE TABLE,2,run_id,text
+raw,ref_sesar,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,ref_sesar,BASE TABLE,4,source_url,text
+raw,ref_sesar,BASE TABLE,5,record_key,text
+raw,ref_sesar,BASE TABLE,6,record_hash,text
+raw,ref_sesar,BASE TABLE,7,payload,jsonb
+raw,usgs_event,BASE TABLE,1,raw_id,bigint
+raw,usgs_event,BASE TABLE,2,run_id,text
+raw,usgs_event,BASE TABLE,3,ingested_at,timestamp with time zone
+raw,usgs_event,BASE TABLE,4,source_url,text
+raw,usgs_event,BASE TABLE,5,record_key,text
+raw,usgs_event,BASE TABLE,6,record_hash,text
+raw,usgs_event,BASE TABLE,7,payload,jsonb
+stg,batas_wilayah,BASE TABLE,1,raw_id,bigint
+stg,batas_wilayah,BASE TABLE,2,run_id,text
+stg,batas_wilayah,BASE TABLE,3,level,text
+stg,batas_wilayah,BASE TABLE,4,kode,text
+stg,batas_wilayah,BASE TABLE,5,nama_asli,text
+stg,batas_wilayah,BASE TABLE,6,iso,text
+stg,batas_wilayah,BASE TABLE,7,geom_wkt,text
+stg,batas_wilayah,BASE TABLE,8,geom,USER-DEFINED
+stg,batas_wilayah,BASE TABLE,9,record_hash,text
+stg,bmkg_event,BASE TABLE,1,raw_id,bigint
+stg,bmkg_event,BASE TABLE,2,run_id,text
+stg,bmkg_event,BASE TABLE,3,endpoint,text
+stg,bmkg_event,BASE TABLE,4,source_file,text
+stg,bmkg_event,BASE TABLE,5,event_id,text
+stg,bmkg_event,BASE TABLE,6,event_time_utc,timestamp with time zone
+stg,bmkg_event,BASE TABLE,7,tanggal_wib,text
+stg,bmkg_event,BASE TABLE,8,jam_wib,text
+stg,bmkg_event,BASE TABLE,9,latitude,numeric
+stg,bmkg_event,BASE TABLE,10,longitude,numeric
+stg,bmkg_event,BASE TABLE,11,depth_km,numeric
+stg,bmkg_event,BASE TABLE,12,magnitude,numeric
+stg,bmkg_event,BASE TABLE,13,mag_type,text
+stg,bmkg_event,BASE TABLE,14,region,text
+stg,bmkg_event,BASE TABLE,15,potensi,text
+stg,bmkg_event,BASE TABLE,16,dirasakan,text
+stg,bmkg_event,BASE TABLE,17,record_hash,text
+stg,emsc_event,BASE TABLE,1,raw_id,bigint
+stg,emsc_event,BASE TABLE,2,run_id,text
+stg,emsc_event,BASE TABLE,3,event_id,text
+stg,emsc_event,BASE TABLE,4,unid,text
+stg,emsc_event,BASE TABLE,5,event_time_utc,timestamp with time zone
+stg,emsc_event,BASE TABLE,6,updated_time_utc,timestamp with time zone
+stg,emsc_event,BASE TABLE,7,latitude,numeric
+stg,emsc_event,BASE TABLE,8,longitude,numeric
+stg,emsc_event,BASE TABLE,9,depth_km,numeric
+stg,emsc_event,BASE TABLE,10,magnitude,numeric
+stg,emsc_event,BASE TABLE,11,mag_type,text
+stg,emsc_event,BASE TABLE,12,region,text
+stg,emsc_event,BASE TABLE,13,author,text
+stg,emsc_event,BASE TABLE,14,event_type,text
+stg,emsc_event,BASE TABLE,15,record_hash,text
+stg,event_all,BASE TABLE,1,event_key,text
+stg,event_all,BASE TABLE,2,source,text
+stg,event_all,BASE TABLE,3,source_order,integer
+stg,event_all,BASE TABLE,4,event_id,text
+stg,event_all,BASE TABLE,5,event_time_utc,timestamp with time zone
+stg,event_all,BASE TABLE,6,latitude,numeric
+stg,event_all,BASE TABLE,7,longitude,numeric
+stg,event_all,BASE TABLE,8,depth_km,numeric
+stg,event_all,BASE TABLE,9,magnitude,numeric
+stg,event_all,BASE TABLE,10,mag_type,text
+stg,event_all,BASE TABLE,11,region_text,text
+stg,event_all,BASE TABLE,12,detail_sumber,text
+stg,event_all,BASE TABLE,13,n_versi,integer
+stg,event_all,BASE TABLE,14,raw_id,bigint
+stg,event_all,BASE TABLE,15,run_id,text
+stg,event_all,BASE TABLE,16,record_hash,text
+stg,gfz_event,BASE TABLE,1,raw_id,bigint
+stg,gfz_event,BASE TABLE,2,run_id,text
+stg,gfz_event,BASE TABLE,3,event_id,text
+stg,gfz_event,BASE TABLE,4,event_time_utc,timestamp with time zone
+stg,gfz_event,BASE TABLE,5,latitude,numeric
+stg,gfz_event,BASE TABLE,6,longitude,numeric
+stg,gfz_event,BASE TABLE,7,depth_km,numeric
+stg,gfz_event,BASE TABLE,8,magnitude,numeric
+stg,gfz_event,BASE TABLE,9,mag_type,text
+stg,gfz_event,BASE TABLE,10,mag_author,text
+stg,gfz_event,BASE TABLE,11,author,text
+stg,gfz_event,BASE TABLE,12,catalog,text
+stg,gfz_event,BASE TABLE,13,contributor,text
+stg,gfz_event,BASE TABLE,14,contributor_id,text
+stg,gfz_event,BASE TABLE,15,location_name,text
+stg,gfz_event,BASE TABLE,16,event_type,text
+stg,gfz_event,BASE TABLE,17,column_count,integer
+stg,gfz_event,BASE TABLE,18,record_hash,text
+stg,penduduk_provinsi,BASE TABLE,1,raw_id,bigint
+stg,penduduk_provinsi,BASE TABLE,2,run_id,text
+stg,penduduk_provinsi,BASE TABLE,3,provinsi_bps,text
+stg,penduduk_provinsi,BASE TABLE,4,tahun,integer
+stg,penduduk_provinsi,BASE TABLE,5,penduduk_ribu,numeric
+stg,penduduk_provinsi,BASE TABLE,6,sumber,text
+stg,penduduk_provinsi,BASE TABLE,7,record_hash,text
+stg,sesar,BASE TABLE,1,raw_id,bigint
+stg,sesar,BASE TABLE,2,run_id,text
+stg,sesar,BASE TABLE,3,sesar_id,text
+stg,sesar,BASE TABLE,4,nama_sesar,text
+stg,sesar,BASE TABLE,5,slip_type,text
+stg,sesar,BASE TABLE,6,laju_geser_mm_tahun,numeric
+stg,sesar,BASE TABLE,7,katalog,text
+stg,sesar,BASE TABLE,8,geom_wkt,text
+stg,sesar,BASE TABLE,9,geom,USER-DEFINED
+stg,sesar,BASE TABLE,10,record_hash,text
+stg,usgs_event,BASE TABLE,1,raw_id,bigint
+stg,usgs_event,BASE TABLE,2,run_id,text
+stg,usgs_event,BASE TABLE,3,event_id,text
+stg,usgs_event,BASE TABLE,4,event_time_utc,timestamp with time zone
+stg,usgs_event,BASE TABLE,5,updated_time_utc,timestamp with time zone
+stg,usgs_event,BASE TABLE,6,latitude,numeric
+stg,usgs_event,BASE TABLE,7,longitude,numeric
+stg,usgs_event,BASE TABLE,8,depth_km,numeric
+stg,usgs_event,BASE TABLE,9,magnitude,numeric
+stg,usgs_event,BASE TABLE,10,mag_type,text
+stg,usgs_event,BASE TABLE,11,place,text
+stg,usgs_event,BASE TABLE,12,status,text
+stg,usgs_event,BASE TABLE,13,event_type,text
+stg,usgs_event,BASE TABLE,14,net,text
+stg,usgs_event,BASE TABLE,15,record_hash,text

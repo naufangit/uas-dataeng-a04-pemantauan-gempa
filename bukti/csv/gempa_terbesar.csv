@@ -1,0 +1,9 @@
+﻿lembaga,waktu_wib,magnitude,mag_type,depth_km,kabupaten,provinsi,status_lokasi,n_lembaga_mencatat
+BMKG,2026-11-21 16:42:11,7.2,,125.0,Maluku Barat Daya,Maluku,Luar daratan,4
+BMKG,2026-11-17 04:11:20,7.1,,115.0,Kota Tual,Maluku,Luar daratan,4
+EMSC,2026-11-21 16:42:10.070000,6.8,mw,139.3,Maluku Barat Daya,Maluku,Luar daratan,4
+USGS,2026-11-21 16:42:09.120000,6.8,mww,132.06,Maluku Barat Daya,Maluku,Luar daratan,4
+GFZ,2026-11-21 16:42:07.940000,6.79,Mw,116.0,Maluku Barat Daya,Maluku,Darat,4
+EMSC,2026-11-17 04:11:19.400000,6.6,mw,57.5,Maluku Tenggara Barat,Maluku,Luar daratan,4
+USGS,2026-11-17 04:11:20.489000,6.6,mww,68.0,Kota Tual,Maluku,Luar daratan,4
+GFZ,2026-11-17 04:11:19.300000,6.57,Mw,53.9,Maluku Tenggara Barat,Maluku,Luar daratan,4

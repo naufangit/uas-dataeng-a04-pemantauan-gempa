@@ -1,0 +1,5 @@
+﻿source,status,rows_fetched,rows_inserted,rows_duplicate,reconciled
+bmkg,success,0,0,0,True
+emsc,failed,,,,
+gfz,failed,,,,
+usgs,failed,,,,

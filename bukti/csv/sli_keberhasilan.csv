@@ -1,0 +1,5 @@
+﻿source,jumlah_run,run_sukses,run_gagal,persen_sukses,slo_95_persen
+bmkg,4,4,0,100.0,MEMENUHI
+emsc,4,3,1,75.0,TIDAK MEMENUHI
+gfz,4,3,1,75.0,TIDAK MEMENUHI
+usgs,5,3,2,60.0,TIDAK MEMENUHI

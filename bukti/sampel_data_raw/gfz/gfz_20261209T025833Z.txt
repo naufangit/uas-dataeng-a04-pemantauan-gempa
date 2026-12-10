@@ -1,0 +1,9 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+gfz2026yghi|2026-12-08T05:55:59.29|-7.462|128.068|147.3|||GFZ|gfz2026yghi|mb|5.02||Banda Sea|earthquake
+gfz2026yfxp|2026-12-08T01:03:46.16|-8.32|116.712|10.0|||GFZ|gfz2026yfxp|Mw|5.04||Sumbawa Region, Indonesia|earthquake
+gfz2026yenu|2026-12-07T07:10:28.18|0.0|123.267|149.1|||GFZ|gfz2026yenu|mb|4.53||Minahassa Peninsula, Sulawesi|earthquake
+gfz2026ydmo|2026-12-06T17:33:56.69|-10.311|122.562|40.0|||GFZ|gfz2026ydmo|Mw|5.04||Savu Sea|earthquake
+gfz2026ydfc|2026-12-06T13:50:41.92|-8.811|124.189|92.2|||GFZ|gfz2026ydfc|mb|4.91||Timor Region|earthquake
+gfz2026ycry|2026-12-06T07:15:53.88|-7.933|126.724|10.0|||GFZ|gfz2026ycry|mb|4.75||Banda Sea|earthquake
+gfz2026ycpn|2026-12-06T06:03:19.35|-6.09|113.108|581.2|||GFZ|gfz2026ycpn|Mw|5.56||Java, Indonesia|earthquake
+gfz2026ycaf|2026-12-05T22:23:46.82|0.04|123.857|123.8|||GFZ|gfz2026ycaf|mb|4.7||Minahassa Peninsula, Sulawesi|earthquake

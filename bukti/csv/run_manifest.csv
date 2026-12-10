@@ -1,0 +1,26 @@
+﻿run_id,source,status,mulai_wib,durasi_detik,window_start,window_end,api_count,rows_fetched,rows_inserted,rows_duplicate,reconciled,error
+f81458bfb34f,gfz,failed,2026-12-09 11:08:42.061161,15.0,2026-12-05 12:55:59.290000+07:00,2026-12-10 11:08:42.060515+07:00,,,,,,RuntimeError: gagal mengambil https://geofon.gfz.de/fdsnws/event/1/query?format=text&starttime=2026-12-05T12%3A55%3A59&endtime=2026-12-10T04%3A08%3A42&minmagnit
+f81458bfb34f,emsc,failed,2026-12-09 11:08:27.052497,15.0,2026-12-06 03:10:06.910000+07:00,2026-12-10 11:08:27.051752+07:00,,,,,,RuntimeError: gagal mengambil https://www.seismicportal.eu/fdsnws/event/1/query?format=json&starttime=2026-12-06T03%3A10%3A06&endtime=2026-12-10T04%3A08%3A27&mi
+f81458bfb34f,usgs,failed,2026-12-09 11:08:11.998450,15.0,2026-12-06 03:10:09.559000+07:00,2026-12-10 11:08:11.995649+07:00,,,,,,RuntimeError: gagal mengambil https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-06T03%3A10%3A09&endtime=2026-12-10T04%3A08%3A11&
+f81458bfb34f,bmkg,success,2026-12-09 11:08:11.985770,0.0,,,,0,0,0,True,
+2714abfafefe,gfz,success,2026-12-09 11:05:23.712820,21.8,2026-12-05 12:55:59.290000+07:00,2026-12-10 11:05:23.712085+07:00,8,8,0,8,True,
+2714abfafefe,emsc,success,2026-12-09 11:05:01.264632,22.4,2026-12-06 03:10:06.910000+07:00,2026-12-10 11:05:01.264054+07:00,8,8,0,8,True,
+2714abfafefe,usgs,success,2026-12-09 11:02:11.835899,169.4,2026-12-06 03:10:09.559000+07:00,2026-12-10 11:02:11.832097+07:00,8,8,0,8,True,
+2714abfafefe,bmkg,success,2026-12-09 11:02:11.822569,0.0,,,,0,0,0,True,
+0cd851c817f5,usgs,failed,2026-12-09 10:57:01.763703,169.4,2026-12-06 03:10:09.559000+07:00,2026-12-10 10:57:01.759351+07:00,,,,,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+b6eee738a1f9,gfz,success,2026-12-09 09:58:33.933047,1.0,2026-12-05 12:55:59.290000+07:00,2026-12-10 09:58:33.931257+07:00,8,8,0,8,True,
+b6eee738a1f9,emsc,success,2026-12-09 09:58:32.347858,1.6,2026-12-06 03:10:06.910000+07:00,2026-12-10 09:58:32.346405+07:00,8,8,0,8,True,
+b6eee738a1f9,usgs,success,2026-12-09 09:58:30.847331,1.5,2026-12-06 03:10:09.559000+07:00,2026-12-10 09:58:30.842360+07:00,8,8,0,8,True,
+b6eee738a1f9,bmkg,success,2026-12-09 09:58:30.820116,0.0,,,,0,0,0,True,
+f5f98c110bb5,ref_penduduk,success,2026-12-09 09:57:47.459201,0.0,,,,0,0,0,True,PERINGATAN: 38 provinsi belum diisi di CSV
+f5f98c110bb5,ref_sesar,success,2026-12-09 09:57:39.768729,7.6,,,,265,0,265,True,265 dari 13696 sesar global menyentuh kotak studi
+f5f98c110bb5,ref_wilayah_adm2,success,2026-12-09 09:57:29.528301,10.2,,,,519,0,519,True,
+f5f98c110bb5,ref_wilayah_adm1,success,2026-12-09 09:57:24.124226,5.4,,,,34,0,34,True,
+41a5a4f0dfdf,ref_penduduk,success,2026-12-09 09:56:59.260958,0.1,,,,0,0,0,True,PERINGATAN: 38 provinsi belum diisi di CSV
+41a5a4f0dfdf,ref_sesar,success,2026-12-09 09:56:52.252813,6.9,,,,265,265,0,True,265 dari 13696 sesar global menyentuh kotak studi
+41a5a4f0dfdf,ref_wilayah_adm2,success,2026-12-09 09:56:38.888596,13.3,,,,519,519,0,True,
+41a5a4f0dfdf,ref_wilayah_adm1,success,2026-12-09 09:56:24.574482,14.3,,,,34,34,0,True,
+8d1746e50940,gfz,success,2026-12-09 09:56:20.176010,2.8,2026-11-01 07:00:00+07:00,2026-12-10 09:56:20.174595+07:00,91,91,91,0,True,
+8d1746e50940,emsc,success,2026-12-09 09:56:16.203648,4.0,2026-11-01 07:00:00+07:00,2026-12-10 09:56:16.202750+07:00,94,94,94,0,True,
+8d1746e50940,usgs,success,2026-12-09 09:56:12.221675,4.0,2026-11-01 07:00:00+07:00,2026-12-10 09:56:12.219498+07:00,93,93,93,0,True,
+8d1746e50940,bmkg,success,2026-12-09 09:56:12.093026,0.1,,,,62,58,4,True,

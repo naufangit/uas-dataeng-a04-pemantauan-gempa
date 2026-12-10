@@ -1,0 +1,6 @@
+﻿cek,kiri,kanan
+K1 jumlah pasangan di KPI selisih = fact_pasangan_kejadian,331.0,331
+K2 jumlah catatan di ringkasan = fact_gempa,328.0,328
+K3 total catatan bulanan = fact_gempa,328.0,328
+K4 catatan M>=5 bulanan (4 lembaga) = fact_gempa is_m5_plus,121.0,121
+K5 jumlah pasangan langsung = sum(n_lembaga_mencatat-1)/2,331.0,331

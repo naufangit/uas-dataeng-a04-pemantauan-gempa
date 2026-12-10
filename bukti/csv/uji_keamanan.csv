@@ -1,0 +1,8 @@
+﻿uji,sql,harapan,observasi,status,pesan
+A1 baca view konsumen mart.v_kpi_ringkasan,SELECT count(*) FROM mart.v_kpi_ringkasan,DIIZINKAN,DIIZINKAN,LULUS,
+A2 baca view peta mart.v_peta_gempa,SELECT count(*) FROM mart.v_peta_gempa,DIIZINKAN,DIIZINKAN,LULUS,
+A3 baca tabel raw.usgs_event,SELECT count(*) FROM raw.usgs_event,DITOLAK,DITOLAK,LULUS,permission denied for schema raw
+A4 baca tabel ops.run_manifest,SELECT count(*) FROM ops.run_manifest,DITOLAK,DITOLAK,LULUS,permission denied for schema ops
+A5 baca tabel fakta langsung mart.fact_gempa,SELECT count(*) FROM mart.fact_gempa,DITOLAK,DITOLAK,LULUS,permission denied for table fact_gempa
+A6 ubah data mart.fact_gempa,DELETE FROM mart.fact_gempa WHERE false,DITOLAK,DITOLAK,LULUS,permission denied for table fact_gempa
+A7 tulis ke raw.bmkg_event,"INSERT INTO raw.bmkg_event (run_id, endpoint, source_file, record_hash, payload) VALUES ('x','x','x','x','{}')",DITOLAK,DITOLAK,LULUS,permission denied for schema raw

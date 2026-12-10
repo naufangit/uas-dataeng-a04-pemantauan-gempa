@@ -1,0 +1,41 @@
+﻿run_ts,source,rule_code,rule_name,severity,n_diperiksa,n_gagal,persen_lolos
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ01,Waktu kejadian wajib ada,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ02,Waktu tidak di masa depan,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ03,Magnitudo wajib ada dan 0 sampai 10,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ04,Koordinat wajib ada dan valid,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ05,Kedalaman pada rentang wajar,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ06,Di dalam wilayah studi,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ07,Kunci kejadian ada dan unik,ERROR,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ08,Lokasi menyebut negara lain,WARN,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ09,Jenis magnitudo tidak tersedia,WARN,50,50,0.0
+2026-12-09 11:05:50.378086+07:00,BMKG,DQ10,Kedalaman tidak tersedia,WARN,50,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ01,Waktu kejadian wajib ada,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ02,Waktu tidak di masa depan,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ03,Magnitudo wajib ada dan 0 sampai 10,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ04,Koordinat wajib ada dan valid,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ05,Kedalaman pada rentang wajar,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ06,Di dalam wilayah studi,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ07,Kunci kejadian ada dan unik,ERROR,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ08,Lokasi menyebut negara lain,WARN,94,6,93.62
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ09,Jenis magnitudo tidak tersedia,WARN,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,EMSC,DQ10,Kedalaman tidak tersedia,WARN,94,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ01,Waktu kejadian wajib ada,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ02,Waktu tidak di masa depan,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ03,Magnitudo wajib ada dan 0 sampai 10,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ04,Koordinat wajib ada dan valid,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ05,Kedalaman pada rentang wajar,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ06,Di dalam wilayah studi,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ07,Kunci kejadian ada dan unik,ERROR,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ08,Lokasi menyebut negara lain,WARN,91,3,96.7
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ09,Jenis magnitudo tidak tersedia,WARN,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,GFZ,DQ10,Kedalaman tidak tersedia,WARN,91,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ01,Waktu kejadian wajib ada,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ02,Waktu tidak di masa depan,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ03,Magnitudo wajib ada dan 0 sampai 10,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ04,Koordinat wajib ada dan valid,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ05,Kedalaman pada rentang wajar,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ06,Di dalam wilayah studi,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ07,Kunci kejadian ada dan unik,ERROR,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ08,Lokasi menyebut negara lain,WARN,93,19,79.57
+2026-12-09 11:05:50.378086+07:00,USGS,DQ09,Jenis magnitudo tidak tersedia,WARN,93,0,100.0
+2026-12-09 11:05:50.378086+07:00,USGS,DQ10,Kedalaman tidak tersedia,WARN,93,0,100.0

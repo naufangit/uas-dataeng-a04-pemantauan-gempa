@@ -1,0 +1,5 @@
+﻿event_key,dq_error_codes,dq_warn_codes,kasus,harapan
+UJI:NEGATIF-1,"DQ03,DQ06",,N1 magnitudo 15 dan di luar kotak studi,"DQ03, DQ06"
+UJI:NEGATIF-2,DQ02,,N2 waktu 2 hari di masa depan,DQ02
+UJI:NEGATIF-3,DQ05,,N3 kedalaman 900 km,DQ05
+UJI:NEGATIF-4,,DQ09,N4 jenis magnitudo kosong (peringatan saja),WARN DQ09

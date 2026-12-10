@@ -1,0 +1,11 @@
+﻿rule_code,rule_name,severity,deskripsi
+DQ01,Waktu kejadian wajib ada,ERROR,event_time_utc tidak boleh kosong
+DQ02,Waktu tidak di masa depan,ERROR,event_time_utc tidak boleh lebih dari 1 jam setelah waktu sekarang
+DQ03,Magnitudo wajib ada dan 0 sampai 10,ERROR,magnitude tidak kosong dan berada pada rentang 0 sampai 10
+DQ04,Koordinat wajib ada dan valid,ERROR,lintang -90 sampai 90 dan bujur -180 sampai 180
+DQ05,Kedalaman pada rentang wajar,ERROR,depth_km bila terisi harus -5 sampai 800 km
+DQ06,Di dalam wilayah studi,ERROR,lintang -11 sampai 6 dan bujur 94 sampai 142
+DQ07,Kunci kejadian ada dan unik,ERROR,event_id tidak kosong dan tidak ganda per lembaga
+DQ08,Lokasi menyebut negara lain,WARN,"teks lokasi menyebut Filipina, Malaysia, Timor Leste, PNG, atau Australia"
+DQ09,Jenis magnitudo tidak tersedia,WARN,mag_type kosong (BMKG memang tidak menyediakannya)
+DQ10,Kedalaman tidak tersedia,WARN,depth_km kosong

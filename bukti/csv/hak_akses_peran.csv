@@ -1,0 +1,11 @@
+﻿table_schema,table_name,privilege_type
+mart,v_kpi_bulanan,SELECT
+mart,v_kpi_provinsi,SELECT
+mart,v_kpi_q1_m5_per_bulan,SELECT
+mart,v_kpi_q1_selisih_pasangan,SELECT
+mart,v_kpi_q2_cakupan,SELECT
+mart,v_kpi_q3_frekuensi_wilayah,SELECT
+mart,v_kpi_q3_inkonsistensi_wilayah,SELECT
+mart,v_kpi_ringkasan,SELECT
+mart,v_kpi_sesar,SELECT
+mart,v_peta_gempa,SELECT

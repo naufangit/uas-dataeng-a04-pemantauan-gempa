@@ -1,0 +1,16 @@
+﻿tabel,baris_perkiraan,ukuran
+stg.batas_wilayah,553,12 MB
+public.spatial_ref_sys,8500,7144 kB
+raw.ref_batas_wilayah,553,6560 kB
+dim.dim_waktu,4018,416 kB
+raw.ref_sesar,265,312 kB
+raw.usgs_event,93,192 kB
+mart.fact_pasangan_kejadian,331,160 kB
+dq.event_clean,328,152 kB
+stg.event_all,328,152 kB
+raw.emsc_event,94,152 kB
+stg.sesar,265,152 kB
+raw.gfz_event,91,144 kB
+dim.dim_wilayah,817,144 kB
+mart.fact_gempa,328,128 kB
+mart.fact_gempa_lokasi,328,128 kB

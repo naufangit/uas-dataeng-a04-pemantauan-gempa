@@ -1,0 +1,11 @@
+﻿cek,kiri,kanan,hasil
+R1 raw.bmkg_event = stg.bmkg_event,58,58,LULUS
+R2 raw.usgs_event = stg.usgs_event,93,93,LULUS
+R3 raw.emsc_event = stg.emsc_event,94,94,LULUS
+R4 raw.gfz_event = stg.gfz_event,91,91,LULUS
+R5 stg.event_all = dq.event_clean + dq.quarantine,328,328,LULUS
+R6 dq.event_clean = mart.fact_gempa,328,328,LULUS
+R7 mart.fact_gempa = mart.fact_gempa_lokasi,328,328,LULUS
+R8 mart.fact_gempa = mart.v_peta_gempa,328,328,LULUS
+R9 fact_gempa tanpa pasangan dimensi (harus 0),0,0,LULUS
+R10 run ingestion tidak cocok rekonsiliasi (harus 0),0,0,LULUS

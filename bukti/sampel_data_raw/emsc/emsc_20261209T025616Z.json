@@ -1,0 +1,2445 @@
+{"type":"FeatureCollection","metadata":{"count":94},"features":[{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.7820,
+      0.0950,
+      -128.6
+    ]
+  },
+  "id": "20261208_0000246",
+  "properties": {
+    "source_id": "2101617",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-08T20:32:17.858402Z",
+    "time": "2026-12-08T20:10:06.91Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 0.0950,
+    "lon": 123.7820,
+    "depth": 128.6,
+    "evtype": "ke",
+    "auth": "GFZ",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261208_0000246"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.0991,
+      -7.4283,
+      -141.5
+    ]
+  },
+  "id": "20261208_0000068",
+  "properties": {
+    "source_id": "2101375",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-08T07:36:53.958604Z",
+    "time": "2026-12-08T05:55:58.04Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.4283,
+    "lon": 128.0991,
+    "depth": 141.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.9,
+    "magtype": "mb",
+    "unid": "20261208_0000068"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      116.7064,
+      -8.3251,
+      -5.5
+    ]
+  },
+  "id": "20261208_0000010",
+  "properties": {
+    "source_id": "2101280",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-08T07:32:11.534942Z",
+    "time": "2026-12-08T01:03:45.25Z",
+    "flynn_region": "LOMBOK REGION, INDONESIA",
+    "lat": -8.3251,
+    "lon": 116.7064,
+    "depth": 5.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mw",
+    "unid": "20261208_0000010"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.2077,
+      -0.0936,
+      -150.0
+    ]
+  },
+  "id": "20261207_0000098",
+  "properties": {
+    "source_id": "2100887",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-07T11:37:49.215183Z",
+    "time": "2026-12-07T07:10:27.47Z",
+    "flynn_region": "SULAWESI, INDONESIA",
+    "lat": -0.0936,
+    "lon": 123.2077,
+    "depth": 150.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261207_0000098"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      122.5636,
+      -10.3276,
+      -50.0
+    ]
+  },
+  "id": "20261206_0000214",
+  "properties": {
+    "source_id": "2100642",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-08T07:32:13.686083Z",
+    "time": "2026-12-06T17:33:57.52Z",
+    "flynn_region": "SAVU SEA",
+    "lat": -10.3276,
+    "lon": 122.5636,
+    "depth": 50.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mb",
+    "unid": "20261206_0000214"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      124.1993,
+      -8.7860,
+      -94.0
+    ]
+  },
+  "id": "20261206_0000169",
+  "properties": {
+    "source_id": "2100592",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T22:55:18.141021Z",
+    "time": "2026-12-06T13:50:41.28Z",
+    "flynn_region": "KEPULAUAN ALOR, INDONESIA",
+    "lat": -8.7860,
+    "lon": 124.1993,
+    "depth": 94.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261206_0000169"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.6100,
+      -7.3900,
+      -10.0
+    ]
+  },
+  "id": "20261206_0000098",
+  "properties": {
+    "source_id": "2100500",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T07:21:18.843212Z",
+    "time": "2026-12-06T07:15:49.0Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.3900,
+    "lon": 126.6100,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "BMKG",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261206_0000098"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      113.0911,
+      -6.1011,
+      -578.4
+    ]
+  },
+  "id": "20261206_0000078",
+  "properties": {
+    "source_id": "2100477",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T22:52:23.926877Z",
+    "time": "2026-12-06T06:03:19.0Z",
+    "flynn_region": "JAVA, INDONESIA",
+    "lat": -6.1011,
+    "lon": 113.0911,
+    "depth": 578.4,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.6,
+    "magtype": "mw",
+    "unid": "20261206_0000078"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.8135,
+      0.0548,
+      -120.0
+    ]
+  },
+  "id": "20261205_0000317",
+  "properties": {
+    "source_id": "2100343",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T22:50:57.316681Z",
+    "time": "2026-12-05T22:23:46.2Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 0.0548,
+    "lon": 123.8135,
+    "depth": 120.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261205_0000317"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.6000,
+      3.5600,
+      -41.0
+    ]
+  },
+  "id": "20261205_0000172",
+  "properties": {
+    "source_id": "2100175",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-05T13:14:21.980194Z",
+    "time": "2026-12-05T13:06:28.0Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 3.5600,
+    "lon": 126.6000,
+    "depth": 41.0,
+    "evtype": "ke",
+    "auth": "BMKG",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261205_0000172"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      129.1573,
+      -8.2476,
+      -10.0
+    ]
+  },
+  "id": "20261205_0000060",
+  "properties": {
+    "source_id": "2100029",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T22:49:37.383009Z",
+    "time": "2026-12-05T03:36:39.74Z",
+    "flynn_region": "KEPULAUAN BABAR, INDONESIA",
+    "lat": -8.2476,
+    "lon": 129.1573,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261205_0000060"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      106.0604,
+      -6.5642,
+      -67.3
+    ]
+  },
+  "id": "20261204_0000363",
+  "properties": {
+    "source_id": "2099875",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-06T03:31:32.066261Z",
+    "time": "2026-12-04T21:37:50.242Z",
+    "flynn_region": "JAVA, INDONESIA",
+    "lat": -6.5642,
+    "lon": 106.0604,
+    "depth": 67.3,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261204_0000363"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      121.4197,
+      -8.4148,
+      -35.0
+    ]
+  },
+  "id": "20261203_0000156",
+  "properties": {
+    "source_id": "2099076",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T12:44:47.524586Z",
+    "time": "2026-12-03T11:32:13.14Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.4148,
+    "lon": 121.4197,
+    "depth": 35.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.3,
+    "magtype": "mb",
+    "unid": "20261203_0000156"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8440,
+      2.9822,
+      -9.1
+    ]
+  },
+  "id": "20261202_0000310",
+  "properties": {
+    "source_id": "2098758",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T07:37:06.589871Z",
+    "time": "2026-12-02T20:07:11.33Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.9822,
+    "lon": 126.8440,
+    "depth": 9.1,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mb",
+    "unid": "20261202_0000310"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8338,
+      2.8976,
+      -51.0
+    ]
+  },
+  "id": "20261202_0000228",
+  "properties": {
+    "source_id": "2098621",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T07:35:00.254001Z",
+    "time": "2026-12-02T15:59:39.4Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8976,
+    "lon": 126.8338,
+    "depth": 51.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mb",
+    "unid": "20261202_0000228"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      99.8925,
+      -0.6817,
+      -69.2
+    ]
+  },
+  "id": "20261202_0000180",
+  "properties": {
+    "source_id": "2098548",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-02T14:24:17.860166Z",
+    "time": "2026-12-02T13:17:43.79Z",
+    "flynn_region": "SOUTHERN SUMATRA, INDONESIA",
+    "lat": -0.6817,
+    "lon": 99.8925,
+    "depth": 69.2,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mw",
+    "unid": "20261202_0000180"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8407,
+      1.2119,
+      -103.0
+    ]
+  },
+  "id": "20261202_0000172",
+  "properties": {
+    "source_id": "2098507",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-02T15:52:19.396765Z",
+    "time": "2026-12-02T10:33:23.61Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 1.2119,
+    "lon": 126.8407,
+    "depth": 103.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261202_0000172"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      121.4886,
+      0.1998,
+      -186.3
+    ]
+  },
+  "id": "20261201_0000163",
+  "properties": {
+    "source_id": "2098055",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-01T12:41:49.298417Z",
+    "time": "2026-12-01T12:11:37.376Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 0.1998,
+    "lon": 121.4886,
+    "depth": 186.3,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261201_0000163"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.2267,
+      -8.9600,
+      -10.0
+    ]
+  },
+  "id": "20261201_0000096",
+  "properties": {
+    "source_id": "2097963",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-01T08:33:25.543924Z",
+    "time": "2026-12-01T07:20:47.16Z",
+    "flynn_region": "EAST TIMOR REGION",
+    "lat": -8.9600,
+    "lon": 125.2267,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261201_0000096"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.8897,
+      0.1226,
+      -168.1
+    ]
+  },
+  "id": "20261129_0000204",
+  "properties": {
+    "source_id": "2097138",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T15:34:00.540776Z",
+    "time": "2026-11-29T15:19:02.767Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 0.1226,
+    "lon": 123.8897,
+    "depth": 168.1,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261129_0000204"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8463,
+      2.8523,
+      -44.9
+    ]
+  },
+  "id": "20261129_0000068",
+  "properties": {
+    "source_id": "2096975",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T08:10:45.768219Z",
+    "time": "2026-11-29T04:54:26.21Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8523,
+    "lon": 126.8463,
+    "depth": 44.9,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.9,
+    "magtype": "mb",
+    "unid": "20261129_0000068"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8879,
+      2.8457,
+      -1.7
+    ]
+  },
+  "id": "20261129_0000018",
+  "properties": {
+    "source_id": "2096906",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T08:09:31.911248Z",
+    "time": "2026-11-29T01:30:46.1Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8457,
+    "lon": 126.8879,
+    "depth": 1.7,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mb",
+    "unid": "20261129_0000018"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.9891,
+      2.8097,
+      -35.0
+    ]
+  },
+  "id": "20261129_0000015",
+  "properties": {
+    "source_id": "2096901",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T01:24:25.922807Z",
+    "time": "2026-11-29T01:04:20.606Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8097,
+    "lon": 126.9891,
+    "depth": 35.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261129_0000015"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.8250,
+      2.8492,
+      -27.7
+    ]
+  },
+  "id": "20261128_0000337",
+  "properties": {
+    "source_id": "2096828",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T08:08:11.426455Z",
+    "time": "2026-11-28T21:14:24.91Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8492,
+    "lon": 126.8250,
+    "depth": 27.7,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261128_0000337"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.9374,
+      2.8484,
+      -5.6
+    ]
+  },
+  "id": "20261128_0000336",
+  "properties": {
+    "source_id": "2096829",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T08:07:57.124014Z",
+    "time": "2026-11-28T21:12:42.66Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.8484,
+    "lon": 126.9374,
+    "depth": 5.6,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mb",
+    "unid": "20261128_0000336"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.9030,
+      2.9366,
+      -4.4
+    ]
+  },
+  "id": "20261128_0000333",
+  "properties": {
+    "source_id": "2096822",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T08:07:38.378724Z",
+    "time": "2026-11-28T21:03:23.31Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.9366,
+    "lon": 126.9030,
+    "depth": 4.4,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mb",
+    "unid": "20261128_0000333"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.2460,
+      -3.7363,
+      -95.0
+    ]
+  },
+  "id": "20261128_0000322",
+  "properties": {
+    "source_id": "2096814",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-30T09:53:31.385184Z",
+    "time": "2026-11-28T20:20:35.23Z",
+    "flynn_region": "SERAM, INDONESIA",
+    "lat": -3.7363,
+    "lon": 128.2460,
+    "depth": 95.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261128_0000322"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.0111,
+      1.4252,
+      -90.0
+    ]
+  },
+  "id": "20261128_0000161",
+  "properties": {
+    "source_id": "2096619",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-30T09:52:55.012498Z",
+    "time": "2026-11-28T11:07:14.74Z",
+    "flynn_region": "HALMAHERA, INDONESIA",
+    "lat": 1.4252,
+    "lon": 128.0111,
+    "depth": 90.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261128_0000161"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      94.1555,
+      4.7979,
+      -33.9
+    ]
+  },
+  "id": "20261128_0000138",
+  "properties": {
+    "source_id": "2096580",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-28T09:24:43.436843Z",
+    "time": "2026-11-28T08:30:38.53Z",
+    "flynn_region": "OFF W COAST OF NORTHERN SUMATRA",
+    "lat": 4.7979,
+    "lon": 94.1555,
+    "depth": 33.9,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261128_0000138"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.9553,
+      2.2676,
+      -50.0
+    ]
+  },
+  "id": "20261128_0000028",
+  "properties": {
+    "source_id": "2096427",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-28T08:08:17.005189Z",
+    "time": "2026-11-28T01:36:46.9Z",
+    "flynn_region": "KEPULAUAN SANGIHE, INDONESIA",
+    "lat": 2.2676,
+    "lon": 125.9553,
+    "depth": 50.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261128_0000028"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.6589,
+      2.0100,
+      -48.0
+    ]
+  },
+  "id": "20261127_0000064",
+  "properties": {
+    "source_id": "2095962",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-27T07:45:25.391206Z",
+    "time": "2026-11-27T04:17:10.75Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 2.0100,
+    "lon": 126.6589,
+    "depth": 48.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261127_0000064"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.8274,
+      4.7460,
+      -116.0
+    ]
+  },
+  "id": "20261126_0000298",
+  "properties": {
+    "source_id": "2095674",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-27T07:41:56.382291Z",
+    "time": "2026-11-26T16:17:55.24Z",
+    "flynn_region": "KEPULAUAN SANGIHE, INDONESIA",
+    "lat": 4.7460,
+    "lon": 125.8274,
+    "depth": 116.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261126_0000298"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      117.2633,
+      -10.6443,
+      -3.0
+    ]
+  },
+  "id": "20261126_0000178",
+  "properties": {
+    "source_id": "2095490",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-26T14:46:09.618347Z",
+    "time": "2026-11-26T09:08:40.03Z",
+    "flynn_region": "SOUTH OF SUMBAWA, INDONESIA",
+    "lat": -10.6443,
+    "lon": 117.2633,
+    "depth": 3.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.5,
+    "magtype": "mb",
+    "unid": "20261126_0000178"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      117.1683,
+      -10.6990,
+      -10.0
+    ]
+  },
+  "id": "20261126_0000181",
+  "properties": {
+    "source_id": "2095487",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-26T13:46:52.515762Z",
+    "time": "2026-11-26T09:00:41.94Z",
+    "flynn_region": "SOUTH OF SUMBAWA, INDONESIA",
+    "lat": -10.6990,
+    "lon": 117.1683,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261126_0000181"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.0313,
+      -0.3529,
+      -84.0
+    ]
+  },
+  "id": "20261125_0000184",
+  "properties": {
+    "source_id": "2094959",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-25T12:42:23.319367Z",
+    "time": "2026-11-25T12:08:11.45Z",
+    "flynn_region": "SULAWESI, INDONESIA",
+    "lat": -0.3529,
+    "lon": 123.0313,
+    "depth": 84.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mb",
+    "unid": "20261125_0000184"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.2100,
+      -6.4400,
+      -184.0
+    ]
+  },
+  "id": "20261124_0000145",
+  "properties": {
+    "source_id": "2094380",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-24T11:56:34.30664Z",
+    "time": "2026-11-24T11:51:35.0Z",
+    "flynn_region": "BANDA SEA",
+    "lat": -6.4400,
+    "lon": 130.2100,
+    "depth": 184.0,
+    "evtype": "ke",
+    "auth": "BMKG",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261124_0000145"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.3300,
+      1.8600,
+      -99.0
+    ]
+  },
+  "id": "20261124_0000002",
+  "properties": {
+    "source_id": "2094150",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-24T00:21:19.147744Z",
+    "time": "2026-11-24T00:15:06.0Z",
+    "flynn_region": "HALMAHERA, INDONESIA",
+    "lat": 1.8600,
+    "lon": 127.3300,
+    "depth": 99.0,
+    "evtype": "ke",
+    "auth": "BMKG",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261124_0000002"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      132.0096,
+      1.3662,
+      -6.5
+    ]
+  },
+  "id": "20261123_0000144",
+  "properties": {
+    "source_id": "2093916",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T14:38:19.42399Z",
+    "time": "2026-11-23T11:24:31.51Z",
+    "flynn_region": "PAPUA REGION, INDONESIA",
+    "lat": 1.3662,
+    "lon": 132.0096,
+    "depth": 6.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261123_0000144"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.3108,
+      -7.5027,
+      -148.0
+    ]
+  },
+  "id": "20261123_0000105",
+  "properties": {
+    "source_id": "2093855",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T08:00:00.475121Z",
+    "time": "2026-11-23T07:36:24.65Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.5027,
+    "lon": 128.3108,
+    "depth": 148.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mw",
+    "unid": "20261123_0000105"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      129.5235,
+      -7.1260,
+      -138.0
+    ]
+  },
+  "id": "20261123_0000097",
+  "properties": {
+    "source_id": "2093844",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-24T07:43:35.688797Z",
+    "time": "2026-11-23T06:47:39.31Z",
+    "flynn_region": "KEPULAUAN BABAR, INDONESIA",
+    "lat": -7.1260,
+    "lon": 129.5235,
+    "depth": 138.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261123_0000097"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.2368,
+      1.4131,
+      -58.0
+    ]
+  },
+  "id": "20261123_0000088",
+  "properties": {
+    "source_id": "2093835",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T10:47:46.980184Z",
+    "time": "2026-11-23T06:28:31.64Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 1.4131,
+    "lon": 126.2368,
+    "depth": 58.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261123_0000088"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.5360,
+      3.0594,
+      -50.0
+    ]
+  },
+  "id": "20261123_0000001",
+  "properties": {
+    "source_id": "2093667",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T07:47:27.370451Z",
+    "time": "2026-11-23T00:08:01.07Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 3.0594,
+    "lon": 126.5360,
+    "depth": 50.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261123_0000001"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.5584,
+      3.0813,
+      -40.0
+    ]
+  },
+  "id": "20261122_0000325",
+  "properties": {
+    "source_id": "2093660",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T07:46:55.508485Z",
+    "time": "2026-11-22T23:50:44.24Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 3.0813,
+    "lon": 126.5584,
+    "depth": 40.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261122_0000325"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.4843,
+      3.0600,
+      -61.0
+    ]
+  },
+  "id": "20261122_0000109",
+  "properties": {
+    "source_id": "2093408",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-22T19:58:52.424722Z",
+    "time": "2026-11-22T07:54:42.2Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 3.0600,
+    "lon": 126.4843,
+    "depth": 61.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mb",
+    "unid": "20261122_0000109"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.4594,
+      4.6095,
+      -4.0
+    ]
+  },
+  "id": "20261122_0000101",
+  "properties": {
+    "source_id": "2093393",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-22T19:58:26.678339Z",
+    "time": "2026-11-22T07:06:58.45Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 4.6095,
+    "lon": 127.4594,
+    "depth": 4.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.9,
+    "magtype": "mb",
+    "unid": "20261122_0000101"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      140.0797,
+      -2.4515,
+      -30.0
+    ]
+  },
+  "id": "20261121_0000304",
+  "properties": {
+    "source_id": "2093255",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-22T19:55:46.766954Z",
+    "time": "2026-11-21T23:16:05.45Z",
+    "flynn_region": "NEAR N COAST OF PAPUA, INDONESIA",
+    "lat": -2.4515,
+    "lon": 140.0797,
+    "depth": 30.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261121_0000304"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.4601,
+      -7.7133,
+      -139.3
+    ]
+  },
+  "id": "20261121_0000134",
+  "properties": {
+    "source_id": "2093037",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T07:57:11.82001Z",
+    "time": "2026-11-21T09:42:10.07Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.7133,
+    "lon": 127.4601,
+    "depth": 139.3,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 6.8,
+    "magtype": "mw",
+    "unid": "20261121_0000134"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.3787,
+      5.5274,
+      -35.0
+    ]
+  },
+  "id": "20261120_0000202",
+  "properties": {
+    "source_id": "2092645",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-20T14:57:19.308406Z",
+    "time": "2026-11-20T13:09:00.47Z",
+    "flynn_region": "MINDANAO, PHILIPPINES",
+    "lat": 5.5274,
+    "lon": 125.3787,
+    "depth": 35.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261120_0000202"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.6255,
+      -6.0371,
+      -128.8
+    ]
+  },
+  "id": "20261119_0000326",
+  "properties": {
+    "source_id": "2092309",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-20T07:42:54.939234Z",
+    "time": "2026-11-19T21:49:33.48Z",
+    "flynn_region": "BANDA SEA",
+    "lat": -6.0371,
+    "lon": 130.6255,
+    "depth": 128.8,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261119_0000326"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      96.6612,
+      0.5307,
+      -10.0
+    ]
+  },
+  "id": "20261119_0000009",
+  "properties": {
+    "source_id": "2091898",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-19T07:41:53.77006Z",
+    "time": "2026-11-19T01:34:49.05Z",
+    "flynn_region": "NIAS REGION, INDONESIA",
+    "lat": 0.5307,
+    "lon": 96.6612,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mw",
+    "unid": "20261119_0000009"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.3577,
+      4.6751,
+      -10.0
+    ]
+  },
+  "id": "20261118_0000147",
+  "properties": {
+    "source_id": "2091534",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-07T13:43:45.719168Z",
+    "time": "2026-11-18T07:21:14.292Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 4.6751,
+    "lon": 127.3577,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261118_0000147"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.6183,
+      -8.0690,
+      -3.1
+    ]
+  },
+  "id": "20261118_0000102",
+  "properties": {
+    "source_id": "2091510",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-18T07:50:58.604698Z",
+    "time": "2026-11-18T05:24:54.14Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.0690,
+    "lon": 120.6183,
+    "depth": 3.1,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261118_0000102"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.4873,
+      -8.1833,
+      -10.6
+    ]
+  },
+  "id": "20261118_0000066",
+  "properties": {
+    "source_id": "2091467",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-18T07:50:26.410755Z",
+    "time": "2026-11-18T04:41:33.69Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.1833,
+    "lon": 120.4873,
+    "depth": 10.6,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.8,
+    "magtype": "mw",
+    "unid": "20261118_0000066"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.6138,
+      -8.1076,
+      -2.0
+    ]
+  },
+  "id": "20261118_0000062",
+  "properties": {
+    "source_id": "2091460",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-18T07:49:02.470469Z",
+    "time": "2026-11-18T04:21:34.99Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.1076,
+    "lon": 120.6138,
+    "depth": 2.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mb",
+    "unid": "20261118_0000062"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      136.6868,
+      -2.9555,
+      -10.0
+    ]
+  },
+  "id": "20261118_0000046",
+  "properties": {
+    "source_id": "2091436",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-18T07:48:27.624883Z",
+    "time": "2026-11-18T03:23:58.11Z",
+    "flynn_region": "NEAR N COAST OF PAPUA, INDONESIA",
+    "lat": -2.9555,
+    "lon": 136.6868,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261118_0000046"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      131.6398,
+      -6.0751,
+      -56.9
+    ]
+  },
+  "id": "20261117_0000096",
+  "properties": {
+    "source_id": "2090868",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-08T04:52:32.717499Z",
+    "time": "2026-11-17T01:11:06.09Z",
+    "flynn_region": "KEP. TANIMBAR REGION, INDONESIA",
+    "lat": -6.0751,
+    "lon": 131.6398,
+    "depth": 56.9,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261117_0000096"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      121.0130,
+      -8.1579,
+      -10.0
+    ]
+  },
+  "id": "20261117_0000397",
+  "properties": {
+    "source_id": "2090866",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-25T00:53:47.906739Z",
+    "time": "2026-11-17T00:49:16.607Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.1579,
+    "lon": 121.0130,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "m",
+    "unid": "20261117_0000397"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      131.4622,
+      -6.0736,
+      -57.5
+    ]
+  },
+  "id": "20261116_0000297",
+  "properties": {
+    "source_id": "2090779",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-20T07:44:30.95024Z",
+    "time": "2026-11-16T21:11:19.4Z",
+    "flynn_region": "KEP. TANIMBAR REGION, INDONESIA",
+    "lat": -6.0736,
+    "lon": 131.4622,
+    "depth": 57.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 6.6,
+    "magtype": "mw",
+    "unid": "20261116_0000297"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.3681,
+      4.8541,
+      -2.4
+    ]
+  },
+  "id": "20261116_0000097",
+  "properties": {
+    "source_id": "2090494",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T10:55:57.414144Z",
+    "time": "2026-11-16T07:14:13.32Z",
+    "flynn_region": "KEPULAUAN SANGIHE, INDONESIA",
+    "lat": 4.8541,
+    "lon": 125.3681,
+    "depth": 2.4,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mb",
+    "unid": "20261116_0000097"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.7019,
+      -5.9220,
+      -310.5
+    ]
+  },
+  "id": "20261115_0000249",
+  "properties": {
+    "source_id": "2090315",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T06:00:37.907014Z",
+    "time": "2026-11-15T20:51:57.02Z",
+    "flynn_region": "BANDA SEA",
+    "lat": -5.9220,
+    "lon": 128.7019,
+    "depth": 310.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mw",
+    "unid": "20261115_0000249"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      122.1411,
+      1.7618,
+      -491.6
+    ]
+  },
+  "id": "20261115_0000184",
+  "properties": {
+    "source_id": "2090227",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T06:00:07.588874Z",
+    "time": "2026-11-15T15:41:15.22Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 1.7618,
+    "lon": 122.1411,
+    "depth": 491.6,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261115_0000184"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.3630,
+      -8.3858,
+      -10.0
+    ]
+  },
+  "id": "20261114_0000239",
+  "properties": {
+    "source_id": "2089908",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T05:57:31.86129Z",
+    "time": "2026-11-14T21:24:19.57Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.3858,
+    "lon": 120.3630,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261114_0000239"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.6910,
+      5.6685,
+      -74.0
+    ]
+  },
+  "id": "20261114_0000206",
+  "properties": {
+    "source_id": "2089859",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T05:56:52.546792Z",
+    "time": "2026-11-14T16:56:41.32Z",
+    "flynn_region": "MINDANAO, PHILIPPINES",
+    "lat": 5.6685,
+    "lon": 126.6910,
+    "depth": 74.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261114_0000206"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      116.7223,
+      -8.2595,
+      -5.2
+    ]
+  },
+  "id": "20261113_0000051",
+  "properties": {
+    "source_id": "2089228",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-14T10:17:01.492867Z",
+    "time": "2026-11-13T04:49:33.25Z",
+    "flynn_region": "LOMBOK REGION, INDONESIA",
+    "lat": -8.2595,
+    "lon": 116.7223,
+    "depth": 5.2,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261113_0000051"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      116.9941,
+      -8.2849,
+      -10.0
+    ]
+  },
+  "id": "20261112_0000317",
+  "properties": {
+    "source_id": "2089066",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-30T20:01:22.50825Z",
+    "time": "2026-11-12T19:14:40.905Z",
+    "flynn_region": "LOMBOK REGION, INDONESIA",
+    "lat": -8.2849,
+    "lon": 116.9941,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261112_0000317"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      126.2012,
+      1.1236,
+      -46.0
+    ]
+  },
+  "id": "20261112_0000185",
+  "properties": {
+    "source_id": "2088974",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-14T10:14:38.499194Z",
+    "time": "2026-11-12T14:58:33.62Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 1.1236,
+    "lon": 126.2012,
+    "depth": 46.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261112_0000185"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.9008,
+      -8.0954,
+      -10.0
+    ]
+  },
+  "id": "20261112_0000133",
+  "properties": {
+    "source_id": "2088898",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-14T10:14:06.635416Z",
+    "time": "2026-11-12T11:16:30.01Z",
+    "flynn_region": "FLORES REGION, INDONESIA",
+    "lat": -8.0954,
+    "lon": 120.9008,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261112_0000133"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.9126,
+      -7.5532,
+      -157.4
+    ]
+  },
+  "id": "20261111_0000349",
+  "properties": {
+    "source_id": "2088491",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-23T22:08:26.959382Z",
+    "time": "2026-11-11T13:08:05.862Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.5532,
+    "lon": 127.9126,
+    "depth": 157.4,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.6,
+    "magtype": "m",
+    "unid": "20261111_0000349"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.6345,
+      -3.0244,
+      -3.5
+    ]
+  },
+  "id": "20261111_0000167",
+  "properties": {
+    "source_id": "2088474",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T07:54:58.069435Z",
+    "time": "2026-11-11T12:17:23.72Z",
+    "flynn_region": "SERAM, INDONESIA",
+    "lat": -3.0244,
+    "lon": 130.6345,
+    "depth": 3.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261111_0000167"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.2896,
+      -8.0055,
+      -10.0
+    ]
+  },
+  "id": "20261111_0000156",
+  "properties": {
+    "source_id": "2088466",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-12T08:36:41.758094Z",
+    "time": "2026-11-11T11:32:23.61Z",
+    "flynn_region": "KEP. TANIMBAR REGION, INDONESIA",
+    "lat": -8.0055,
+    "lon": 130.2896,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261111_0000156"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      97.4402,
+      3.9735,
+      -101.0
+    ]
+  },
+  "id": "20261110_0000369",
+  "properties": {
+    "source_id": "2088179",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-12T07:56:36.704723Z",
+    "time": "2026-11-10T22:09:17.77Z",
+    "flynn_region": "NORTHERN SUMATRA, INDONESIA",
+    "lat": 3.9735,
+    "lon": 97.4402,
+    "depth": 101.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261110_0000369"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      124.9196,
+      5.3751,
+      -35.0
+    ]
+  },
+  "id": "20261110_0000395",
+  "properties": {
+    "source_id": "2088067",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T23:12:51.349668Z",
+    "time": "2026-11-10T16:27:13.709Z",
+    "flynn_region": "MINDANAO, PHILIPPINES",
+    "lat": 5.3751,
+    "lon": 124.9196,
+    "depth": 35.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261110_0000395"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.5949,
+      -0.9436,
+      -8.4
+    ]
+  },
+  "id": "20261110_0000232",
+  "properties": {
+    "source_id": "2088051",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-16T07:52:56.939701Z",
+    "time": "2026-11-10T15:51:36.31Z",
+    "flynn_region": "HALMAHERA, INDONESIA",
+    "lat": -0.9436,
+    "lon": 128.5949,
+    "depth": 8.4,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.2,
+    "magtype": "mw",
+    "unid": "20261110_0000232"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      106.9536,
+      -7.0634,
+      -115.0
+    ]
+  },
+  "id": "20261110_0000272",
+  "properties": {
+    "source_id": "2087978",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T21:54:54.52449Z",
+    "time": "2026-11-10T14:31:38.19Z",
+    "flynn_region": "JAVA, INDONESIA",
+    "lat": -7.0634,
+    "lon": 106.9536,
+    "depth": 115.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261110_0000272"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      132.9232,
+      -0.4306,
+      -11.9
+    ]
+  },
+  "id": "20261110_0000113",
+  "properties": {
+    "source_id": "2087865",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-10T10:35:52.353814Z",
+    "time": "2026-11-10T08:34:04.67Z",
+    "flynn_region": "NEAR N COAST OF PAPUA, INDONESIA",
+    "lat": -0.4306,
+    "lon": 132.9232,
+    "depth": 11.9,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mb",
+    "unid": "20261110_0000113"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.3180,
+      -7.9312,
+      -10.0
+    ]
+  },
+  "id": "20261110_0000011",
+  "properties": {
+    "source_id": "2087728",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-10T07:45:07.390106Z",
+    "time": "2026-11-10T01:53:24.87Z",
+    "flynn_region": "KEP. TANIMBAR REGION, INDONESIA",
+    "lat": -7.9312,
+    "lon": 130.3180,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mb",
+    "unid": "20261110_0000011"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      138.8364,
+      -2.3612,
+      -38.0
+    ]
+  },
+  "id": "20261110_0000002",
+  "properties": {
+    "source_id": "2087707",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-11T05:34:24.412277Z",
+    "time": "2026-11-10T00:11:23.81Z",
+    "flynn_region": "PAPUA, INDONESIA",
+    "lat": -2.3612,
+    "lon": 138.8364,
+    "depth": 38.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261110_0000002"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.3700,
+      -2.9000,
+      -10.0
+    ]
+  },
+  "id": "20261109_0000240",
+  "properties": {
+    "source_id": "2087535",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-09T16:56:34.787604Z",
+    "time": "2026-11-09T16:52:43.0Z",
+    "flynn_region": "CERAM SEA, INDONESIA",
+    "lat": -2.9000,
+    "lon": 130.3700,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "BMKG",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261109_0000240"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.8550,
+      4.2353,
+      -100.0
+    ]
+  },
+  "id": "20261109_0000157",
+  "properties": {
+    "source_id": "2087419",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-09T15:49:08.730798Z",
+    "time": "2026-11-09T11:25:07.86Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 4.2353,
+    "lon": 127.8550,
+    "depth": 100.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261109_0000157"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.4516,
+      -3.0138,
+      -10.0
+    ]
+  },
+  "id": "20261109_0000139",
+  "properties": {
+    "source_id": "2087393",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-09T10:50:04.031269Z",
+    "time": "2026-11-09T09:53:39.27Z",
+    "flynn_region": "SERAM, INDONESIA",
+    "lat": -3.0138,
+    "lon": 130.4516,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261109_0000139"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      130.3654,
+      -3.0856,
+      -10.0
+    ]
+  },
+  "id": "20261109_0000136",
+  "properties": {
+    "source_id": "2087391",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-09T10:49:41.43435Z",
+    "time": "2026-11-09T09:48:28.71Z",
+    "flynn_region": "SERAM, INDONESIA",
+    "lat": -3.0856,
+    "lon": 130.3654,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.4,
+    "magtype": "mw",
+    "unid": "20261109_0000136"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.6991,
+      2.6011,
+      -230.0
+    ]
+  },
+  "id": "20261108_0000190",
+  "properties": {
+    "source_id": "2087049",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-08T22:12:04.766079Z",
+    "time": "2026-11-08T16:45:13.42Z",
+    "flynn_region": "HALMAHERA, INDONESIA",
+    "lat": 2.6011,
+    "lon": 128.6991,
+    "depth": 230.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.6,
+    "magtype": "mb",
+    "unid": "20261108_0000190"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      139.0278,
+      -2.1921,
+      -10.0
+    ]
+  },
+  "id": "20261108_0000309",
+  "properties": {
+    "source_id": "2086802",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-29T23:09:35.658417Z",
+    "time": "2026-11-08T00:43:49.406Z",
+    "flynn_region": "NEAR N COAST OF PAPUA, INDONESIA",
+    "lat": -2.1921,
+    "lon": 139.0278,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261108_0000309"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.5150,
+      -3.7900,
+      -119.0
+    ]
+  },
+  "id": "20261107_0000264",
+  "properties": {
+    "source_id": "2086737",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-08T22:08:27.255925Z",
+    "time": "2026-11-07T20:55:36.84Z",
+    "flynn_region": "SERAM, INDONESIA",
+    "lat": -3.7900,
+    "lon": 128.5150,
+    "depth": 119.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261107_0000264"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.8911,
+      -7.4511,
+      -135.0
+    ]
+  },
+  "id": "20261107_0000348",
+  "properties": {
+    "source_id": "2099209",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-12-03T16:49:02.825526Z",
+    "time": "2026-11-07T13:21:11.956Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.4511,
+    "lon": 128.8911,
+    "depth": 135.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "mb",
+    "unid": "20261107_0000348"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.9525,
+      0.0581,
+      -7.5
+    ]
+  },
+  "id": "20261107_0000106",
+  "properties": {
+    "source_id": "2086542",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-08T16:06:10.407731Z",
+    "time": "2026-11-07T09:47:29.23Z",
+    "flynn_region": "MOLUCCA SEA",
+    "lat": 0.0581,
+    "lon": 125.9525,
+    "depth": 7.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.7,
+    "magtype": "mb",
+    "unid": "20261107_0000106"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      120.3735,
+      -1.2123,
+      -10.0
+    ]
+  },
+  "id": "20261106_0000242",
+  "properties": {
+    "source_id": "2086291",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-08T16:01:18.862715Z",
+    "time": "2026-11-06T19:07:01.57Z",
+    "flynn_region": "SULAWESI, INDONESIA",
+    "lat": -1.2123,
+    "lon": 120.3735,
+    "depth": 10.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261106_0000242"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.2057,
+      5.3015,
+      -40.0
+    ]
+  },
+  "id": "20261106_0000105",
+  "properties": {
+    "source_id": "2086088",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-06T15:47:27.975848Z",
+    "time": "2026-11-06T06:28:27.33Z",
+    "flynn_region": "MINDANAO, PHILIPPINES",
+    "lat": 5.3015,
+    "lon": 125.2057,
+    "depth": 40.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.9,
+    "magtype": "mb",
+    "unid": "20261106_0000105"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      128.7778,
+      -7.3936,
+      -142.0
+    ]
+  },
+  "id": "20261104_0000377",
+  "properties": {
+    "source_id": "2085137",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-25T13:29:07.092727Z",
+    "time": "2026-11-04T08:15:12.158Z",
+    "flynn_region": "KEPULAUAN BARAT DAYA, INDONESIA",
+    "lat": -7.3936,
+    "lon": 128.7778,
+    "depth": 142.0,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "m",
+    "unid": "20261104_0000377"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      127.2810,
+      4.5570,
+      -46.0
+    ]
+  },
+  "id": "20261104_0000090",
+  "properties": {
+    "source_id": "2085129",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-04T09:55:51.952518Z",
+    "time": "2026-11-04T07:40:11.93Z",
+    "flynn_region": "KEPULAUAN TALAUD, INDONESIA",
+    "lat": 4.5570,
+    "lon": 127.2810,
+    "depth": 46.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.0,
+    "magtype": "mb",
+    "unid": "20261104_0000090"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      123.2122,
+      -0.1783,
+      -137.4
+    ]
+  },
+  "id": "20261103_0000206",
+  "properties": {
+    "source_id": "2084793",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-04T07:36:29.963336Z",
+    "time": "2026-11-03T15:37:51.02Z",
+    "flynn_region": "SULAWESI, INDONESIA",
+    "lat": -0.1783,
+    "lon": 123.2122,
+    "depth": 137.4,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 4.8,
+    "magtype": "mb",
+    "unid": "20261103_0000206"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      125.9682,
+      5.8592,
+      -117.2
+    ]
+  },
+  "id": "20261103_0000034",
+  "properties": {
+    "source_id": "2084559",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-26T23:21:15.272196Z",
+    "time": "2026-11-03T02:51:36.843Z",
+    "flynn_region": "MINDANAO, PHILIPPINES",
+    "lat": 5.8592,
+    "lon": 125.9682,
+    "depth": 117.2,
+    "evtype": "ke",
+    "auth": "NEIC",
+    "mag": 4.5,
+    "magtype": "m",
+    "unid": "20261103_0000034"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      124.6722,
+      1.3446,
+      -195.0
+    ]
+  },
+  "id": "20261102_0000098",
+  "properties": {
+    "source_id": "2084097",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-02T08:49:07.08372Z",
+    "time": "2026-11-02T08:13:13.69Z",
+    "flynn_region": "MINAHASA, SULAWESI, INDONESIA",
+    "lat": 1.3446,
+    "lon": 124.6722,
+    "depth": 195.0,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261102_0000098"
+  }
+},{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      129.9576,
+      -7.0338,
+      -89.5
+    ]
+  },
+  "id": "20261102_0000012",
+  "properties": {
+    "source_id": "2083967",
+    "source_catalog": "EMSC-RTS",
+    "lastupdate": "2026-11-02T07:45:57.238626Z",
+    "time": "2026-11-02T00:53:10.43Z",
+    "flynn_region": "KEPULAUAN BABAR, INDONESIA",
+    "lat": -7.0338,
+    "lon": 129.9576,
+    "depth": 89.5,
+    "evtype": "ke",
+    "auth": "EMSC",
+    "mag": 5.1,
+    "magtype": "mb",
+    "unid": "20261102_0000012"
+  }
+}]}

@@ -1,0 +1,17 @@
+{
+  "autogempa": {
+    "sha256": "e47b769fa363424740ba92b8297d31d8196a0147583e478cfd5eea42fdb7127a",
+    "file": "data_raw\\bmkg\\autogempa\\autogempa_20261209T025607Z.json",
+    "saved_at_utc": "2026-12-09T02:56:07.087548+00:00"
+  },
+  "gempaterkini": {
+    "sha256": "da575398fff98d6468fa7b197ed667fdb5623938d102b08e842bb92ded570439",
+    "file": "data_raw\\bmkg\\gempaterkini\\gempaterkini_20261209T025607Z.json",
+    "saved_at_utc": "2026-12-09T02:56:07.087548+00:00"
+  },
+  "gempadirasakan": {
+    "sha256": "4839245beb5f0f6466ffde0158f69107861cf91783ea32bf5c78a1cbc231d14b",
+    "file": "data_raw\\bmkg\\gempadirasakan\\gempadirasakan_20261209T025607Z.json",
+    "saved_at_utc": "2026-12-09T02:56:07.087548+00:00"
+  }
+}

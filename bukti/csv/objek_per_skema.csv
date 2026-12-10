@@ -1,0 +1,10 @@
+﻿table_schema,table_type,n
+dim,BASE TABLE,4
+dq,BASE TABLE,4
+dq,VIEW,2
+mart,BASE TABLE,3
+mart,VIEW,10
+ops,BASE TABLE,3
+ops,VIEW,3
+raw,BASE TABLE,7
+stg,BASE TABLE,8

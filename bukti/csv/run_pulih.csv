@@ -1,0 +1,2 @@
+﻿run_id,source,status,mulai_wib,window_start,rows_fetched,rows_inserted,rows_duplicate,reconciled
+2714abfafefe,usgs,success,2026-12-09 11:02:11.835899,2026-12-06 03:10:09.559000+07:00,8,0,8,True

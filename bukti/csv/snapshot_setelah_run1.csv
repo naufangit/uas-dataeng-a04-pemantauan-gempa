@@ -1,0 +1,17 @@
+﻿lapisan,n
+raw.bmkg_event,58
+raw.usgs_event,93
+raw.emsc_event,94
+raw.gfz_event,91
+stg.event_all,328
+dq.event_clean,328
+dq.quarantine,0
+dim.dim_sumber,4
+dim.dim_waktu,4018
+dim.dim_wilayah,817
+dim.dim_wilayah_admin,519
+mart.fact_gempa,328
+mart.fact_pasangan_kejadian,331
+mart.fact_gempa_lokasi,328
+stg.batas_wilayah,553
+stg.sesar,265

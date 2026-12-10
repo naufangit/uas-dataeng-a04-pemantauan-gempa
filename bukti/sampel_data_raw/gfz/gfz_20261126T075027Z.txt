@@ -1,0 +1,11 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+gfz2026xcfa|2026-11-25T12:08:13.62|-0.339|122.999|103.3|||GFZ|gfz2026xcfa|Mw|5.01||Minahassa Peninsula, Sulawesi|earthquake
+gfz2026xaiz|2026-11-24T11:51:35.21|-6.547|130.023|146.9|||GFZ|gfz2026xaiz|mb|4.56||Banda Sea|earthquake
+gfz2026wyvn|2026-11-23T15:55:42.56|-6.943|131.089|28.0|||GFZ|gfz2026wyvn|mb|4.76||Tanimbar Islands Region, Indonesia|earthquake
+gfz2026wymo|2026-11-23T11:24:32.87|1.316|131.957|10.0|||GFZ|gfz2026wymo|Mw|4.81||West Papua Region, Indonesia|earthquake
+gfz2026wyfb|2026-11-23T07:36:23.76|-7.481|128.288|138.9|||GFZ|gfz2026wyfb|Mw|5.39||Banda Sea|earthquake
+gfz2026wydl|2026-11-23T06:47:39.46|-7.141|129.496|130.5|||GFZ|gfz2026wydl|mb|4.52||Banda Sea|earthquake
+gfz2026wycv|2026-11-23T06:28:26.12|1.437|126.193|10.0|||GFZ|gfz2026wycv|mb|4.66||Northern Molucca Sea|earthquake
+gfz2026wyak|2026-11-23T05:15:45.6|-7.493|128.796|127.3|||GFZ|gfz2026wyak|mb|4.64||Banda Sea|earthquake
+gfz2026wxqg|2026-11-23T00:08:00.25|3.096|126.555|40.0|||GFZ|gfz2026wxqg|mb|4.75||Talaud Islands, Indonesia|earthquake
+gfz2026wxpr|2026-11-22T23:50:44.87|3.066|126.598|40.0|||GFZ|gfz2026wxpr|mb|4.71||Talaud Islands, Indonesia|earthquake
